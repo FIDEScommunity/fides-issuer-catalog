@@ -9,7 +9,7 @@ A community-driven catalog of OID4VCI credential issuers. Organizations contribu
 You can add or edit an issuer yourself, or let your AI coding agent (Cursor, Claude Code, Codex, Copilot) do it and open a pull request.
 
 1. Fork this repository and open it in your agent.
-2. Ask it, for example: *"Read `AGENTS.md` and add or edit an issuer for <your organization>. Validate it and prepare a pull request."*
+2. Ask it, for example: *"Read `AGENTS.md` and add or edit an issuer for Acme Identity (use your own organization name). Validate it and prepare a pull request."*
 3. The agent follows [`AGENTS.md`](AGENTS.md): it edits only `community-catalogs/<slug>/issuer-catalog.json`, validates against the schema, and writes the PR description with sources.
 4. A maintainer reviews every pull request before it is merged.
 
