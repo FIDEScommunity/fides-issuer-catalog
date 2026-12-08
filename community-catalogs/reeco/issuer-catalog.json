@@ -1,0 +1,17 @@
+{
+  "$schema": "https://fides.community/schemas/issuer-catalog/v1",
+  "orgId": "org:reeco",
+  "issuers": [
+    {
+      "id": "issuer:reeco:dppissuer:test",
+      "displayName": "Reeco DPP Issuer",
+      "description": "Reeco (Stefano Cipriani Studio) issues textile Digital Product Passports as verifiable credentials (DID did:web:ia.reeco.eco). The issuer is listed in the pre-production environment of the Italian IT-Wallet Federation (IPZS Trust Anchor) and holds the IPZS Trust Mark for openid_credential_issuer (issued 11 November 2026, valid until 10 November 2028). Its OID4VCI metadata lists the credential configuration reeco_brand (SD-JWT VC, vct urn:it-wallet:brand:1).",
+      "environment": "test",
+      "issuanceProtocol": "oid4vci",
+      "oid4vciMetadataUrl": "https://ia.reeco.eco/.well-known/openid-credential-issuer",
+      "issuerWebsiteUrl": "https://ia.reeco.eco",
+      "projectContext": "Italian IT-Wallet Federation – pre-production (IPZS Trust Anchor)"
+    }
+  ],
+  "lastUpdated": "2026-12-08T09:48:17+00:00"
+}
