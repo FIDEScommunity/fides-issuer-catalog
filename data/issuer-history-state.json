@@ -247,5 +247,8 @@
   },
   "issuer:reeco:dppissuer:test": {
     "firstSeenAt": "2026-12-08T09:48:49.787Z"
+  },
+  "issuer:xited:attesto:test": {
+    "firstSeenAt": "2026-12-10T22:10:35.643Z"
   }
 }
