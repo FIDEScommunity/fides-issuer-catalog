@@ -1,0 +1,22 @@
+{
+  "$schema": "https://fides.community/schemas/issuer-catalog/v1",
+  "orgId": "org:xited",
+  "issuers": [
+    {
+      "id": "issuer:xited:attesto:test",
+      "displayName": "Attesto",
+      "description": "Sandbox issuer in the France Identité playground. Issues wallet-bound attestations such as a payment account, card, employee badge, boarding pass or reservation.",
+      "environment": "test",
+      "issuanceProtocol": "oid4vci",
+      "oid4vciMetadataUrl": "https://api.playground.france-identite.gouv.fr/xited/attesto/.well-known/openid-credential-issuer",
+      "issuerWebsiteUrl": "https://api.playground.france-identite.gouv.fr/xited/attesto/",
+      "projectContext": "France Identité EUDIW Unfold playground",
+      "supportedWallets": [
+        {
+          "id": "france-identite",
+          "displayName": "France Identité"
+        }
+      ]
+    }
+  ]
+}
