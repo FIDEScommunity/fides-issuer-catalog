@@ -1,0 +1,11 @@
+{
+  "source": "wordpress",
+  "slug": "aloaha-limited",
+  "issuers": {
+    "issuer:aloahalimited:codeb-issuer:test": {
+      "itemId": "issuer:aloahalimited:codeb-issuer:test",
+      "publishedAt": "2026-12-12 18:37:36"
+    }
+  },
+  "importedAt": "2026-12-12T18:37:52.210Z"
+}

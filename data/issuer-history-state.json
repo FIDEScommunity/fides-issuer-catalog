@@ -250,5 +250,8 @@
   },
   "issuer:xited:attesto:test": {
     "firstSeenAt": "2026-12-10T22:10:35.643Z"
+  },
+  "issuer:aloahalimited:codeb-issuer:test": {
+    "firstSeenAt": "2026-12-12T18:37:53.013Z"
   }
 }

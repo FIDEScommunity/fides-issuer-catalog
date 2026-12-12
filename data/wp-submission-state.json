@@ -1,8 +1,12 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "issuer",
-  "lastImportAt": "2026-12-08T09:48:49.198Z",
+  "lastImportAt": "2026-12-12T18:37:52.216Z",
   "managedIssuers": [
+    {
+      "slug": "aloaha-limited",
+      "issuerId": "issuer:aloahalimited:codeb-issuer:test"
+    },
     {
       "slug": "fides",
       "issuerId": "issuer:fides:credential-issuer:test"
