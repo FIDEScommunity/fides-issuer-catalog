@@ -1,8 +1,33 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "issuer",
-    "generatedAt": "2026-12-08T09:48:17+00:00",
+    "generatedAt": "2026-12-12T18:37:37+00:00",
     "entries": [
+        {
+            "itemId": "issuer:aloahalimited:codeb-issuer:test",
+            "slug": "aloaha-limited",
+            "filename": "issuer-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/issuer-catalog/v1",
+                "orgId": "org:aloaha-limited",
+                "issuers": [
+                    {
+                        "id": "issuer:aloahalimited:codeb-issuer:test",
+                        "displayName": "CodeB Issuer (test and demo)",
+                        "description": "Test and demo credential issuer run by Aloaha Limited in Malta at phone.codeb.io, used to try CodeB Wallet and other wallets that follow the EUDI Wallet rules. It issues credentials with OpenID4VCI in SD-JWT VC and ISO mdoc formats: test person identification data (PID), mobile driving licence, Photo ID, age verification, a test European Health Insurance Card, phone number and address attestations, CodeB membership, sign-in and access cards, and cards for conformance, reuse and deferred-issuance tests.\n\nThis is a test environment. Its credentials are not issued by or on behalf of any government, and the service is not certified. Made in Malta by Aloaha Limited.",
+                        "environment": "test",
+                        "issuanceProtocol": "oid4vci",
+                        "oid4vciMetadataUrl": "https://phone.codeb.io/.well-known/openid-credential-issuer",
+                        "issuerWebsiteUrl": "https://phone.codeb.io/",
+                        "projectContext": "CodeB Wallet test services"
+                    }
+                ],
+                "lastUpdated": "2026-12-12T18:37:36+00:00"
+            },
+            "publishedAt": "2026-12-12 18:37:36",
+            "updatedAt": "2026-12-12 18:37:36"
+        },
         {
             "itemId": "issuer:fides:credential-issuer:test",
             "slug": "fides",
