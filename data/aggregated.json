@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.4.0",
   "catalogType": "issuer-catalog",
-  "lastUpdated": "2026-12-15T01:00:35.223Z",
+  "lastUpdated": "2026-12-16T02:02:43.363Z",
   "issuers": [
     {
       "id": "issuer:a4advisory:unfold-playground:test",
@@ -349,7 +349,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-09-29T08:58:45.551Z",
       "updatedAt": "2026-09-29T10:58:26+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:accurey:shareholder:test",
@@ -369,7 +369,183 @@
       "description": "Issues the ACC-SHAREHOLDER-1 shareholding attestation in SD-JWT VC and mdoc. The attestation is minted from the register on demand and is valid for 48 hours.",
       "issuerWebsiteUrl": "https://issuer.accurey.com/",
       "projectContext": "France Identité EUDIW Unfold playground",
-      "credentialConfigurations": [],
+      "credentialConfigurations": [
+        {
+          "configurationId": "acc_shareholder_mdoc",
+          "displayName": "Accurey Shareholder Credential",
+          "vcFormat": "mdoc",
+          "docType": "com.accurey.shareholder.1",
+          "signingAlgorithms": [
+            -7
+          ],
+          "proofTypes": [
+            "jwt",
+            "attestation"
+          ],
+          "cryptographicBindingMethods": [
+            "cose_key",
+            "jwk"
+          ],
+          "logoUri": "https://vct.accurey.com/assets/logocl.png"
+        },
+        {
+          "configurationId": "acc_shareholder_sd_jwt",
+          "displayName": "Accurey Shareholder Credential",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://vct.accurey.com/shareholder/1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt",
+            "attestation"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://vct.accurey.com/assets/logocl.png"
+        },
+        {
+          "configurationId": "acc_esop_mdoc",
+          "displayName": "Accurey Equity Incentive Credential",
+          "vcFormat": "mdoc",
+          "docType": "com.accurey.esop.1",
+          "signingAlgorithms": [
+            -7
+          ],
+          "proofTypes": [
+            "jwt",
+            "attestation"
+          ],
+          "cryptographicBindingMethods": [
+            "cose_key",
+            "jwk"
+          ],
+          "logoUri": "https://vct.accurey.com/assets/logocl.png"
+        },
+        {
+          "configurationId": "acc_esop_sd_jwt",
+          "displayName": "Accurey Equity Incentive Credential",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://vct.accurey.com/esop/1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt",
+            "attestation"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://vct.accurey.com/assets/logocl.png"
+        },
+        {
+          "configurationId": "acc_mandate_mdoc",
+          "displayName": "Accurey Corporate Mandate Credential",
+          "vcFormat": "mdoc",
+          "docType": "com.accurey.mandate.1",
+          "signingAlgorithms": [
+            -7
+          ],
+          "proofTypes": [
+            "jwt",
+            "attestation"
+          ],
+          "cryptographicBindingMethods": [
+            "cose_key",
+            "jwk"
+          ],
+          "logoUri": "https://vct.accurey.com/assets/logocl.png"
+        },
+        {
+          "configurationId": "acc_mandate_sd_jwt",
+          "displayName": "Accurey Corporate Mandate Credential",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://vct.accurey.com/mandate/1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt",
+            "attestation"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://vct.accurey.com/assets/logocl.png"
+        },
+        {
+          "configurationId": "acc_subscription_mdoc",
+          "displayName": "Accurey Capital Transaction Credential",
+          "vcFormat": "mdoc",
+          "docType": "com.accurey.subscription.1",
+          "signingAlgorithms": [
+            -7
+          ],
+          "proofTypes": [
+            "jwt",
+            "attestation"
+          ],
+          "cryptographicBindingMethods": [
+            "cose_key",
+            "jwk"
+          ],
+          "logoUri": "https://vct.accurey.com/assets/logocl.png"
+        },
+        {
+          "configurationId": "acc_subscription_sd_jwt",
+          "displayName": "Accurey Capital Transaction Credential",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://vct.accurey.com/subscription/1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt",
+            "attestation"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://vct.accurey.com/assets/logocl.png"
+        },
+        {
+          "configurationId": "acc_investor_status_mdoc",
+          "displayName": "Accurey Investor Status Credential",
+          "vcFormat": "mdoc",
+          "docType": "com.accurey.investor_status.1",
+          "signingAlgorithms": [
+            -7
+          ],
+          "proofTypes": [
+            "jwt",
+            "attestation"
+          ],
+          "cryptographicBindingMethods": [
+            "cose_key",
+            "jwk"
+          ],
+          "logoUri": "https://vct.accurey.com/assets/logocl.png"
+        },
+        {
+          "configurationId": "acc_investor_status_sd_jwt",
+          "displayName": "Accurey Investor Status Credential",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://vct.accurey.com/investor-status/1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt",
+            "attestation"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://vct.accurey.com/assets/logocl.png"
+        }
+      ],
       "supportedWallets": [
         {
           "id": "france-identite",
@@ -378,8 +554,7 @@
       ],
       "firstSeenAt": "2026-11-24T17:13:59.857Z",
       "updatedAt": "2026-11-23T19:08:48+01:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
-      "metadataFetchError": "This operation was aborted"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:aloahalimited:codeb-issuer:test",
@@ -1336,7 +1511,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-12-12T18:37:53.013Z",
       "updatedAt": "2026-12-12T18:38:29Z",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:animo:bundesdruckerei:test",
@@ -1573,7 +1748,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-18T12:08:33.802Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:animo:rdw:test",
@@ -1653,7 +1828,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-18T12:08:33.802Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:animo:telorg:test",
@@ -1784,7 +1959,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-18T12:08:33.802Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:aruba:wallet:test",
@@ -2572,7 +2747,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-22T19:37:02.594Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:authologic:poc:test",
@@ -2592,38 +2767,6 @@
       "issuerWebsiteUrl": "https://issuer.devel.authologic.com/ui/onboard.html",
       "projectContext": "France Identité EUDIW Unfold playground",
       "credentialConfigurations": [
-        {
-          "configurationId": "eu.europa.ec.eudi.certificate_of_residence_mso_mdoc_waltid",
-          "displayName": "Certificate of Residence (walt.id)",
-          "vcFormat": "mdoc",
-          "docType": "eu.europa.ec.eudi.certificate_of_residence.1",
-          "signingAlgorithms": [
-            -7
-          ],
-          "proofTypes": [
-            "jwt"
-          ],
-          "cryptographicBindingMethods": [
-            "cose_key"
-          ],
-          "logoUri": "https://issuer.devel.authologic.com/templates/9692b780-2832-4cc2-ad9d-40eadbec1d39/assets/logo"
-        },
-        {
-          "configurationId": "eu.europa.ec.eudi.certificate_of_residence_vc_sd_jwt_waltid",
-          "displayName": "Certificate of Residence (walt.id)",
-          "vcFormat": "sd_jwt_vc",
-          "vct": "https://issuer.devel.authologic.com/vct/certificate_of_residence-waltid",
-          "signingAlgorithms": [
-            "ES256"
-          ],
-          "proofTypes": [
-            "jwt"
-          ],
-          "cryptographicBindingMethods": [
-            "jwk"
-          ],
-          "logoUri": "https://issuer.devel.authologic.com/templates/9692b780-2832-4cc2-ad9d-40eadbec1d39/assets/logo"
-        },
         {
           "configurationId": "sca_account_sdjwt_only",
           "displayName": "SCA Account Access",
@@ -2704,38 +2847,6 @@
           "logoUri": "https://issuer.devel.authologic.com/templates/d440c5b0-ab31-41c0-b8ed-bddc3bc5c3b6/assets/logo"
         },
         {
-          "configurationId": "sca_payment_card_visa_mso_mdoc_waltid",
-          "displayName": "Visa Payment Card (walt.id)",
-          "vcFormat": "mdoc",
-          "docType": "eu.europa.ec.eudi.sca.payment_card.1",
-          "signingAlgorithms": [
-            -7
-          ],
-          "proofTypes": [
-            "jwt"
-          ],
-          "cryptographicBindingMethods": [
-            "cose_key"
-          ],
-          "logoUri": "https://issuer.devel.authologic.com/templates/1ec0bed5-f50d-43b5-b4c1-ef478032e293/assets/logo"
-        },
-        {
-          "configurationId": "sca_payment_card_visa_vc_sd_jwt_waltid",
-          "displayName": "Visa Payment Card (walt.id)",
-          "vcFormat": "sd_jwt_vc",
-          "vct": "https://issuer.devel.authologic.com/vct/sca-payment-card-visa-waltid",
-          "signingAlgorithms": [
-            "ES256"
-          ],
-          "proofTypes": [
-            "jwt"
-          ],
-          "cryptographicBindingMethods": [
-            "jwk"
-          ],
-          "logoUri": "https://issuer.devel.authologic.com/templates/1ec0bed5-f50d-43b5-b4c1-ef478032e293/assets/logo"
-        },
-        {
           "configurationId": "sca_login_sdjwt_only",
           "displayName": "Login",
           "vcFormat": "sd_jwt_vc",
@@ -2751,38 +2862,6 @@
             "jwk"
           ],
           "logoUri": "https://issuer.devel.authologic.com/templates/b5932b63-32b0-4e7d-8a37-8702376442e0/assets/logo"
-        },
-        {
-          "configurationId": "eu.europa.ec.eudi.tax_identifier_mso_mdoc_waltid",
-          "displayName": "Tax Identifier (walt.id)",
-          "vcFormat": "mdoc",
-          "docType": "eu.europa.ec.eudi.tax_identifier.1",
-          "signingAlgorithms": [
-            -7
-          ],
-          "proofTypes": [
-            "jwt"
-          ],
-          "cryptographicBindingMethods": [
-            "cose_key"
-          ],
-          "logoUri": "https://issuer.devel.authologic.com/templates/5816dbf5-60fb-4dd6-ac5f-13a9055e7ea8/assets/logo"
-        },
-        {
-          "configurationId": "eu.europa.ec.eudi.tax_identifier_vc_sd_jwt_waltid",
-          "displayName": "Tax Identifier (walt.id)",
-          "vcFormat": "sd_jwt_vc",
-          "vct": "https://issuer.devel.authologic.com/vct/tax_identifier-waltid",
-          "signingAlgorithms": [
-            "ES256"
-          ],
-          "proofTypes": [
-            "jwt"
-          ],
-          "cryptographicBindingMethods": [
-            "jwk"
-          ],
-          "logoUri": "https://issuer.devel.authologic.com/templates/5816dbf5-60fb-4dd6-ac5f-13a9055e7ea8/assets/logo"
         },
         {
           "configurationId": "eu.europa.ec.eudi.pid_mso_mdoc",
@@ -2901,38 +2980,6 @@
             "jwk"
           ],
           "logoUri": "https://issuer.devel.authologic.com/templates/6dfb4806-e0f6-4205-bc37-ca6db96391ad/assets/logo"
-        },
-        {
-          "configurationId": "sca_payment_card_mastercard_mso_mdoc_waltid",
-          "displayName": "Mastercard Payment Card (walt.id)",
-          "vcFormat": "mdoc",
-          "docType": "eu.europa.ec.eudi.sca.payment_card.1",
-          "signingAlgorithms": [
-            -7
-          ],
-          "proofTypes": [
-            "jwt"
-          ],
-          "cryptographicBindingMethods": [
-            "cose_key"
-          ],
-          "logoUri": "https://issuer.devel.authologic.com/templates/170231d5-e685-4e4e-b19e-2ad1ace3826f/assets/logo"
-        },
-        {
-          "configurationId": "sca_payment_card_mastercard_vc_sd_jwt_waltid",
-          "displayName": "Mastercard Payment Card (walt.id)",
-          "vcFormat": "sd_jwt_vc",
-          "vct": "https://issuer.devel.authologic.com/vct/sca-payment-card-mastercard-waltid",
-          "signingAlgorithms": [
-            "ES256"
-          ],
-          "proofTypes": [
-            "jwt"
-          ],
-          "cryptographicBindingMethods": [
-            "jwk"
-          ],
-          "logoUri": "https://issuer.devel.authologic.com/templates/170231d5-e685-4e4e-b19e-2ad1ace3826f/assets/logo"
         },
         {
           "configurationId": "eu.europa.ec.eudi.tax_identifier_mso_mdoc",
@@ -3096,14 +3143,7 @@
           "configurationId": "eu.europa.ec.eudi.iban_dc_sd_jwt",
           "displayName": "Payment Account (IBAN)",
           "vcFormat": "sd_jwt_vc",
-          "subjectType": "Person",
-          "tags": [
-            "eu",
-            "eudi",
-            "iban",
-            "mdoc"
-          ],
-          "vct": "urn:eu.europa.ec.eudi:iban:1",
+          "vct": "https://issuer.devel.authologic.com/vct/iban",
           "signingAlgorithms": [
             "ES256"
           ],
@@ -3114,11 +3154,7 @@
           "cryptographicBindingMethods": [
             "jwk"
           ],
-          "logoUri": "https://issuer.devel.authologic.com/templates/b8ed9085-183c-4e4d-bf0f-8ce94c143a40/assets/logo",
-          "credentialCatalogRef": {
-            "id": "cred:eu:iban",
-            "displayName": "IBAN"
-          }
+          "logoUri": "https://issuer.devel.authologic.com/templates/b8ed9085-183c-4e4d-bf0f-8ce94c143a40/assets/logo"
         },
         {
           "configurationId": "com.authologic.email_30d_mso_mdoc",
@@ -3187,33 +3223,6 @@
             "jwk"
           ],
           "logoUri": "https://issuer.devel.authologic.com/templates/ab6da3c0-94c7-4576-ae1a-4bb356177e0d/assets/logo"
-        },
-        {
-          "configurationId": "org.iso.18013.5.1.mDL_waltid",
-          "displayName": "Mobile Driving Licence (walt.id)",
-          "vcFormat": "mdoc",
-          "subjectType": "Person",
-          "tags": [
-            "eudi",
-            "iso",
-            "mdl",
-            "mdoc"
-          ],
-          "docType": "org.iso.18013.5.1.mDL",
-          "signingAlgorithms": [
-            -7
-          ],
-          "proofTypes": [
-            "jwt"
-          ],
-          "cryptographicBindingMethods": [
-            "cose_key"
-          ],
-          "logoUri": "https://issuer.devel.authologic.com/templates/71ea68ff-2db0-435b-b51c-2e2fec5a58a7/assets/logo",
-          "credentialCatalogRef": {
-            "id": "cred:iso:mdl",
-            "displayName": "mDL"
-          }
         },
         {
           "configurationId": "sca_payment_card_sdjwt_only",
@@ -3394,7 +3403,7 @@
       ],
       "firstSeenAt": "2026-11-23T18:09:54.064Z",
       "updatedAt": "2026-11-23T19:08:48+01:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:credenco:belastingdienst:test",
@@ -3419,17 +3428,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "LoonheffingenGedifferentieerdPremiepercentageWerkhervattingskas",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -3438,17 +3447,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "urn:org:fides:vat:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -3457,17 +3466,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "VerklaringBetalingsgedragNakomingFiscaleVerplichtingen",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -3476,17 +3485,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "DigitalAssetIdentifier",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -3494,24 +3503,24 @@
           "displayName": "Tax registration statement",
           "vcFormat": "vcdm_1_1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         }
       ],
       "supportedWallets": [],
       "firstSeenAt": "2026-03-16T14:36:01.417Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:blokverse:playground:test",
@@ -3706,7 +3715,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-10-20T11:09:41.956Z",
       "updatedAt": "2026-10-20T10:12:46+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:certizen:vlei:production",
@@ -3800,7 +3809,7 @@
       ],
       "firstSeenAt": "2026-04-23T07:19:38.014Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:cfca:vlei:production",
@@ -3894,7 +3903,7 @@
       ],
       "firstSeenAt": "2026-04-23T05:52:21.519Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:credenco:tulip:test",
@@ -3920,17 +3929,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "urn:org:fides:iban:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -3939,24 +3948,24 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "BankAccountCredential",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         }
       ],
       "supportedWallets": [],
       "firstSeenAt": "2026-03-20T08:33:47.815Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:eduwallet:uvh:test",
@@ -3984,7 +3993,7 @@
       ],
       "firstSeenAt": "2026-07-09T13:10:12.907Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -4013,7 +4022,7 @@
       ],
       "firstSeenAt": "2026-07-09T13:10:12.907Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -4042,7 +4051,7 @@
       ],
       "firstSeenAt": "2026-07-09T13:10:12.907Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -4071,7 +4080,7 @@
       ],
       "firstSeenAt": "2026-07-09T13:10:12.907Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -4100,7 +4109,7 @@
       ],
       "firstSeenAt": "2026-07-09T13:10:12.907Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -4129,7 +4138,7 @@
       ],
       "firstSeenAt": "2026-07-09T13:10:12.907Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -4919,7 +4928,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-16T14:36:01.417Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:fides:credential-issuer:test",
@@ -4946,17 +4955,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "urn:org:fides:einvoice:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -4965,17 +4974,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "IBAN",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -4984,17 +4993,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "VAT",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5003,17 +5012,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "DigitalAssetIdentifier",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5022,17 +5031,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "urn:org:fides:lpid:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5041,17 +5050,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "LPID_sd_jwt_vc",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5060,17 +5069,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "urn:org:fides:einvoice:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5079,17 +5088,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "urn:org:fides:pid:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5104,17 +5113,17 @@
           ],
           "vct": "Organization Profile",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ],
           "credentialCatalogRef": {
             "id": "cred:fides:organization-profile",
@@ -5127,17 +5136,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "CriminalRecordCheck",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5146,17 +5155,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "urn:org:fides:vat:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5171,17 +5180,17 @@
           ],
           "vct": "VerifiedEmployee",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ],
           "credentialCatalogRef": {
             "id": "cred:fides:verified-employee",
@@ -5194,17 +5203,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "urn:org:fides:einv-peppol:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5213,17 +5222,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "urn:org:fides:einv-ppf-fr:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5231,17 +5240,17 @@
           "displayName": "Fuel Delivery Credential",
           "vcFormat": "vcdm_1_1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5250,17 +5259,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "urn:org:fides:iban:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5269,17 +5278,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "urn:org:fides:einv-direct:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5288,17 +5297,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "HigherEducationDiploma",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5307,17 +5316,17 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "ISO14001",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         },
         {
@@ -5326,24 +5335,24 @@
           "vcFormat": "sd_jwt_vc",
           "vct": "UpperSecondaryEducationCertificate",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ]
         }
       ],
       "supportedWallets": [],
       "firstSeenAt": "2026-03-12T20:07:58.852Z",
       "updatedAt": "2026-08-12T09:02:50Z",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:fides:mijnoverheid-issuer:test",
@@ -5375,17 +5384,17 @@
           ],
           "vct": "urn:org:fides:brp:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ],
           "credentialCatalogRef": {
             "id": "cred:fides:brp",
@@ -5403,17 +5412,17 @@
           ],
           "vct": "urn:org:fides:contact-details:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ],
           "credentialCatalogRef": {
             "id": "cred:fides:contact-details",
@@ -5431,17 +5440,17 @@
           ],
           "vct": "urn:org:fides:nl_bld_bri:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ],
           "credentialCatalogRef": {
             "id": "cred:fides:bri",
@@ -5452,7 +5461,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-12T20:11:57.399Z",
       "updatedAt": "2026-08-12T09:02:50Z",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:fides:fides-labs-issuer:test",
@@ -5486,17 +5495,17 @@
           ],
           "vct": "mandate.checkout.open.1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ],
           "credentialCatalogRef": {
             "id": "cred:fidoalliance:open-checkout-mandate",
@@ -5515,17 +5524,17 @@
           ],
           "vct": "urn:org:fides:verified-email:1",
           "signingAlgorithms": [
-            "ES256",
-            "ES256K"
+            "ES256K",
+            "ES256"
           ],
           "proofTypes": [
             "jwt"
           ],
           "cryptographicBindingMethods": [
-            "did:web",
-            "jwk",
+            "did:jwk",
             "did:ebsi",
-            "did:jwk"
+            "jwk",
+            "did:web"
           ],
           "credentialCatalogRef": {
             "id": "cred:fides:verified-email",
@@ -5536,7 +5545,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-05-21T14:04:37.030Z",
       "updatedAt": "2026-08-12T09:02:50Z",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:findynet:pension-demo-hovi:test",
@@ -5578,7 +5587,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-04-28T18:23:24.764Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:findynet:pension-demo-waltid:test",
@@ -5601,7 +5610,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-04-28T18:36:15.479Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 503 Service Temporarily Unavailable"
     },
     {
@@ -5625,7 +5634,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-04-28T18:39:25.499Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 502 Bad Gateway"
     },
     {
@@ -5670,7 +5679,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-04-28T18:43:25.977Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:findynet:pension-demo-gataca:test",
@@ -5693,7 +5702,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-05-05T12:10:23.288Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:findynet:pension-demo-procivis:test",
@@ -5741,7 +5750,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-05-05T13:00:02.914Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:findynet:ips-procivis:test",
@@ -5789,7 +5798,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-05-05T13:00:02.914Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:finema:vlei:production",
@@ -5883,7 +5892,7 @@
       ],
       "firstSeenAt": "2026-04-23T05:51:43.465Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:france:playground:test",
@@ -6077,7 +6086,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-10-13T20:41:39.560Z",
       "updatedAt": "2026-10-13T23:39:32+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:france:custom-issuer:test",
@@ -6661,7 +6670,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-10-13T20:41:39.560Z",
       "updatedAt": "2026-10-13T23:39:32+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:gleif:vlei-root:production",
@@ -6709,7 +6718,7 @@
       ],
       "firstSeenAt": "2026-04-23T08:25:05.204Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:globalvlei:vlei:production",
@@ -6803,7 +6812,7 @@
       ],
       "firstSeenAt": "2026-04-23T07:32:35.459Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:hovi:eudi-playground:test",
@@ -7374,7 +7383,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-18T12:08:33.802Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:iata:indigo:production",
@@ -7447,7 +7456,7 @@
       ],
       "firstSeenAt": "2026-04-22T14:03:52.578Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:iata:british-airways:production",
@@ -7520,7 +7529,7 @@
       ],
       "firstSeenAt": "2026-04-22T14:03:52.578Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:iata:japan-airlines:production",
@@ -7593,7 +7602,7 @@
       ],
       "firstSeenAt": "2026-04-22T14:03:52.578Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:iata:air-new-zealand:production",
@@ -7666,7 +7675,7 @@
       ],
       "firstSeenAt": "2026-04-22T14:03:52.578Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:igrant:demo:test",
@@ -7707,7 +7716,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-21T17:24:16.301Z",
       "updatedAt": "2026-10-22T12:08:46Z",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:igrant:playground:test",
@@ -7810,7 +7819,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-05-18T05:15:29.773Z",
       "updatedAt": "2026-10-22T12:08:46Z",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:igrant:webuildcorporateshop:production",
@@ -7861,7 +7870,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-08-20T16:06:45.910Z",
       "updatedAt": "2026-10-22T12:08:46Z",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:ingroupe:aptitude:test",
@@ -7881,12 +7890,1216 @@
       "description": "Public Aptitude development issuer for testing OID4VCI credential offers and issuance with EUDI-compatible wallets.",
       "issuerWebsiteUrl": "https://aptitude-issuer-studio.utoconnect.com/",
       "projectContext": "IN Groupe Aptitude interoperability playground",
-      "credentialConfigurations": [],
+      "credentialConfigurations": [
+        {
+          "configurationId": "org.iso.23220.photoid.1_mso_mdoc",
+          "displayName": "Photo ID",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "eudi",
+            "iso",
+            "mdoc",
+            "photoid"
+          ],
+          "docType": "org.iso.23220.photoid.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:iso:photoid",
+            "displayName": "Photo ID"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.pid_mso_mdoc",
+          "displayName": "PID",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "mdoc",
+            "pid"
+          ],
+          "docType": "eu.europa.ec.eudi.pid.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:pid",
+            "displayName": "PID"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.pid_vc_sd_jwt",
+          "displayName": "PID",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "mdoc",
+            "pid"
+          ],
+          "vct": "urn:eudi:pid:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:pid",
+            "displayName": "PID"
+          }
+        },
+        {
+          "configurationId": "org.iso.18013.5.1.mDL_mso_mdoc",
+          "displayName": "mDL",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "eudi",
+            "iso",
+            "mdl",
+            "mdoc"
+          ],
+          "docType": "org.iso.18013.5.1.mDL",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:iso:mdl",
+            "displayName": "mDL"
+          }
+        },
+        {
+          "configurationId": "org.iso.7367.2.1.mVC_mdoc",
+          "displayName": "Mobile Vehicle Certificate",
+          "vcFormat": "mdoc",
+          "docType": "org.iso.7367.2.1.mVC",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.por_mdoc",
+          "displayName": "Power of Representation",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "mdoc",
+            "por"
+          ],
+          "docType": "eu.europa.ec.eudi.por.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:por",
+            "displayName": "Power Of Representation"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.por_sd_jwt_vc",
+          "displayName": "Power of Representation",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "mdoc",
+            "por"
+          ],
+          "vct": "urn:eu.europa.ec.eudi:por:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:por",
+            "displayName": "Power Of Representation"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.seafarer_mdoc",
+          "displayName": "Seafarer",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "mdoc",
+            "seafarer"
+          ],
+          "docType": "eu.europa.ec.eudi.seafarer.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:seafarer",
+            "displayName": "Seafarer"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.iban_mdoc",
+          "displayName": "IBAN",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "iban",
+            "mdoc"
+          ],
+          "docType": "eu.europa.ec.eudi.iban.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:iban",
+            "displayName": "IBAN"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.iban_sd_jwt_vc",
+          "displayName": "IBAN",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "iban",
+            "mdoc"
+          ],
+          "vct": "urn:eu.europa.ec.eudi:iban:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:iban",
+            "displayName": "IBAN"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.msisdn_mdoc",
+          "displayName": "Mobile Number Attestation",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "mdoc",
+            "msisdn"
+          ],
+          "docType": "eu.europa.ec.eudi.msisdn.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:msisdn",
+            "displayName": "MSISDN"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.msisdn_sd_jwt_vc",
+          "displayName": "Mobile Number Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "mdoc",
+            "msisdn"
+          ],
+          "vct": "urn:eu.europa.ec.eudi:msisdn:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:msisdn",
+            "displayName": "MSISDN"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.cor_mdoc",
+          "displayName": "Certificate of Residence",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "cor",
+            "eu",
+            "eudi",
+            "mdoc"
+          ],
+          "docType": "eu.europa.ec.eudi.cor.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:cor",
+            "displayName": "Certificate of Residence"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.loyalty_mdoc",
+          "displayName": "Loyalty",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "loyalty",
+            "mdoc"
+          ],
+          "docType": "eu.europa.ec.eudi.loyalty.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:loyalty",
+            "displayName": "Loyalty"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.pseudonym.age_over_18.1_mso_mdoc",
+          "displayName": "AgeOver18",
+          "vcFormat": "mdoc",
+          "docType": "eu.europa.ec.eudi.pseudonym.age_over_18.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.hiid_mdoc",
+          "displayName": "Health Insurance ID",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "hiid",
+            "mdoc"
+          ],
+          "docType": "eu.europa.ec.eudi.hiid.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:hiid",
+            "displayName": "Health ID"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.hiid_sd_jwt_vc",
+          "displayName": "Health Insurance ID",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "hiid",
+            "mdoc"
+          ],
+          "vct": "urn:eu.europa.ec.eudi:hiid:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:hiid",
+            "displayName": "Health ID"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.ehic_mdoc",
+          "displayName": "European Health Insurance Card",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "ehic",
+            "eu",
+            "eudi",
+            "mdoc"
+          ],
+          "docType": "eu.europa.ec.eudi.ehic.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:ehic",
+            "displayName": "EHIC"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.ehic_sd_jwt_vc",
+          "displayName": "European Health Insurance Card",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Person",
+          "tags": [
+            "ehic",
+            "eu",
+            "eudi",
+            "mdoc"
+          ],
+          "vct": "urn:eudi:ehic:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:ehic",
+            "displayName": "EHIC"
+          }
+        },
+        {
+          "configurationId": "org.iso.18013.5.1.reservation_mso_mdoc",
+          "displayName": "Reservation",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "eudi",
+            "iso",
+            "mdoc",
+            "reservation"
+          ],
+          "docType": "org.iso.18013.5.1.reservation",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:iso:reservation",
+            "displayName": "Reservation"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.tax_mdoc",
+          "displayName": "Tax Number",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "mdoc",
+            "tax"
+          ],
+          "docType": "eu.europa.ec.eudi.tax.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:tax",
+            "displayName": "Tax Number"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.tax_sd_jwt_vc",
+          "displayName": "Tax Number",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "mdoc",
+            "tax"
+          ],
+          "vct": "urn:eu.europa.ec.eudi:tax:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:tax",
+            "displayName": "Tax Number"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.tax_residency_vc_sd_jwt",
+          "displayName": "Tax Residency",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "tax"
+          ],
+          "vct": "urn:eu.europa.ec.eudi:tax:1:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:tax-residency",
+            "displayName": "Tax Residency"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.diploma_vc_sd_jwt",
+          "displayName": "Diploma",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Person",
+          "tags": [
+            "diploma",
+            "eu",
+            "eudi"
+          ],
+          "vct": "urn:eu.europa.ec.eudi:diploma:1:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:diploma",
+            "displayName": "Diploma"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.learning_credential_vc_sd_jwt",
+          "displayName": "Learning Credential",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "urn:eu.europa.ec.eudi:learning:credential:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "eu.we-build.student_id_vc_sd_jwt",
+          "displayName": "Student ID",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "VerifiableStudentID",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "eu.we-build.ebwoid_vc_sd_jwt",
+          "displayName": "Legal Person ID (LPID)",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Organization",
+          "tags": [
+            "ds001",
+            "ebw",
+            "oid",
+            "webuild"
+          ],
+          "vct": "uri:eu.ebw.oid.1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:webuild:ebw-oid",
+            "displayName": "EBW Owner Identification Data (EBW-OID)"
+          }
+        },
+        {
+          "configurationId": "eu.we-build.eucc_vc_sd_jwt",
+          "displayName": "EU Company Certificate",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Organization",
+          "tags": [
+            "company-certificate",
+            "eucc",
+            "ewc",
+            "webuild"
+          ],
+          "vct": "urn:eudi:eucc:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:webuild:eucc",
+            "displayName": "EU Company Certificate"
+          }
+        },
+        {
+          "configurationId": "eu.we-build.authorised_signatories_vc_sd_jwt",
+          "displayName": "Signatory Rights",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Person",
+          "tags": [
+            "mandate",
+            "signatories",
+            "webuild"
+          ],
+          "vct": "eu.we-build:authorisedsignatories:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:webuild:authorised-signatories",
+            "displayName": "Authorised Signatories"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.pda1_mdoc",
+          "displayName": "Portable Document A1",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "mdoc",
+            "pda1"
+          ],
+          "docType": "eu.europa.ec.eudi.pda1.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:pda1",
+            "displayName": "PDA1"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.pda1_sd_jwt_vc",
+          "displayName": "Portable Document A1",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Person",
+          "tags": [
+            "eu",
+            "eudi",
+            "mdoc",
+            "pda1"
+          ],
+          "vct": "urn:eu.europa.ec.eudi:pda1:1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:pda1",
+            "displayName": "PDA1"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.av.1_mso_mdoc",
+          "displayName": "Proof of Age",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "age-verification",
+            "eu",
+            "eudi",
+            "mdoc"
+          ],
+          "docType": "eu.europa.ec.av.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:age-verification",
+            "displayName": "Age Verification"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.employee.1_mso_mdoc",
+          "displayName": "Employee ID",
+          "vcFormat": "mdoc",
+          "subjectType": "Person",
+          "tags": [
+            "employee",
+            "eu",
+            "eudi",
+            "mdoc"
+          ],
+          "docType": "eu.europa.ec.eudi.employee.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png",
+          "credentialCatalogRef": {
+            "id": "cred:eu:employee",
+            "displayName": "Employee ID"
+          }
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.boatlicense_mso_mdoc",
+          "displayName": "Boat License",
+          "vcFormat": "mdoc",
+          "docType": "eu.europa.ec.eudi.boatlicense.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "psd2.payment_service_user_vc_sd_jwt",
+          "displayName": "SCA Payment Service User",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://psd2.standard.org/payment_service_user",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "psd2.payment_account_vc_sd_jwt",
+          "displayName": "SCA Payment Account",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://psd2.standard.org/payment_account",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "org.ingroupe.identity.1_mdoc",
+          "displayName": "Eudiw Identity For IN Groupe",
+          "vcFormat": "mdoc",
+          "docType": "org.ingroupe.identity.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.passenger_id.1_mso_mdoc",
+          "displayName": "Passenger ID",
+          "vcFormat": "mdoc",
+          "docType": "eu.europa.ec.eudi.passenger_id.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "eu.europa.ec.eudi.travel_document.1_mso_mdoc",
+          "displayName": "Travel Document",
+          "vcFormat": "mdoc",
+          "docType": "eu.europa.ec.eudi.travel_document.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.employment_relationship_vc_sd_jwt",
+          "displayName": "Employment Relationship Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/employment-relationship/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.pro_id_mso_mdoc",
+          "displayName": "Professional Identity Attestation - ProID",
+          "vcFormat": "mdoc",
+          "docType": "com.ingroupe.passpro.proid.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.pro_id_vc_sd_jwt",
+          "displayName": "Professional Identity Attestation - ProID",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/pro-id/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.electrical_habilitation_vc_sd_jwt",
+          "displayName": "Electrical Habilitation Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/electrical-habilitation/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.safety_training_vc_sd_jwt",
+          "displayName": "Safety Training Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/safety-training/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.nuclear_site_training_vc_sd_jwt",
+          "displayName": "Nuclear Site Training Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/nuclear-site-training/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.radiation_protection_vc_sd_jwt",
+          "displayName": "Radiation Protection Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/radiation-protection/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.medical_fitness_vc_sd_jwt",
+          "displayName": "Medical Fitness Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/medical-fitness/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.security_clearance_vc_sd_jwt",
+          "displayName": "Security Clearance Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/security-clearance/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.confined_space_authorization_vc_sd_jwt",
+          "displayName": "Confined Space Authorization Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/confined-space-authorization/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.work_at_height_authorization_vc_sd_jwt",
+          "displayName": "Work At Height Authorization Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/work-at-height-authorization/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.equipment_authorization_vc_sd_jwt",
+          "displayName": "Equipment Authorization Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/equipment-authorization/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.site_induction_vc_sd_jwt",
+          "displayName": "Site Induction Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/site-induction/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.mission_authorization_mso_mdoc",
+          "displayName": "Mission Authorization Attestation",
+          "vcFormat": "mdoc",
+          "docType": "com.ingroupe.passpro.mission_authorization.1",
+          "signingAlgorithms": [
+            -9
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk",
+            "cose_key"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        },
+        {
+          "configurationId": "passpro.mission_authorization_vc_sd_jwt",
+          "displayName": "Mission Authorization Attestation",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "https://schemas.passpro.ingroupe.com/vct/mission-authorization/v1",
+          "signingAlgorithms": [
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "jwk"
+          ],
+          "logoUri": "https://aptitude-issuer.utoconnect.com/branding/ingroupe-issuer-logo.png"
+        }
+      ],
       "supportedWallets": [],
       "firstSeenAt": "2026-10-13T20:43:47.252Z",
       "updatedAt": "2026-10-13T23:39:32+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
-      "metadataFetchError": "This operation was aborted"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:k4security:kspts:test",
@@ -8017,7 +9230,7 @@
       ],
       "firstSeenAt": "2026-07-15T06:00:43.266Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:credenco:kvk:test",
@@ -8035,12 +9248,152 @@
       "oid4vciMetadataUrl": "https://wallet.acc.credenco.com/public/df803dd4-32c6-4a69-afe5-d807c6701ed7/company/.well-known/openid-credential-issuer",
       "logoUri": "https://s3-eu-west-1.amazonaws.com/tpd/logos/5f1610bc0cba87000181beed/0x0.png",
       "description": "This sandbox credential issuer from the Dutch Chamber of Commerce (Kamer van Koophandel), hosted by Credenco, supports a range of credentials used in pilots, experiments, and demonstrations to explore interoperable digital trust.",
-      "credentialConfigurations": [],
+      "credentialConfigurations": [
+        {
+          "configurationId": "KVKRegistration_jwt_vc_json",
+          "displayName": "Chamber of Commerce Registration",
+          "vcFormat": "vcdm_1_1",
+          "signingAlgorithms": [
+            "ES256K",
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "did:jwk",
+            "did:ebsi",
+            "jwk",
+            "did:web"
+          ]
+        },
+        {
+          "configurationId": "UBO_jwt_vc_json",
+          "displayName": "UBO",
+          "vcFormat": "vcdm_1_1",
+          "signingAlgorithms": [
+            "ES256K",
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "did:jwk",
+            "did:ebsi",
+            "jwk",
+            "did:web"
+          ]
+        },
+        {
+          "configurationId": "uri:eu.ebw.oid.1",
+          "displayName": "EBWOID",
+          "vcFormat": "sd_jwt_vc",
+          "subjectType": "Organization",
+          "tags": [
+            "ds001",
+            "ebw",
+            "oid",
+            "webuild"
+          ],
+          "vct": "uri:eu.ebw.oid.1",
+          "signingAlgorithms": [
+            "ES256K",
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "did:jwk",
+            "did:ebsi",
+            "jwk",
+            "did:web"
+          ],
+          "credentialCatalogRef": {
+            "id": "cred:webuild:ebw-oid",
+            "displayName": "EBW Owner Identification Data (EBW-OID)"
+          }
+        },
+        {
+          "configurationId": "LPID_jwt_vc_json",
+          "displayName": "LPID",
+          "vcFormat": "vcdm_1_1",
+          "signingAlgorithms": [
+            "ES256K",
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "did:jwk",
+            "did:ebsi",
+            "jwk",
+            "did:web"
+          ]
+        },
+        {
+          "configurationId": "LPID_sd_jwt_vc",
+          "displayName": "LPID",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "PersonIdentificationData",
+          "signingAlgorithms": [
+            "ES256K",
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "did:jwk",
+            "did:ebsi",
+            "jwk",
+            "did:web"
+          ]
+        },
+        {
+          "configurationId": "uri:eu.eudi.eucc.1",
+          "displayName": "European Company Certificate",
+          "vcFormat": "sd_jwt_vc",
+          "vct": "uri:eu.eudi.eucc.1",
+          "signingAlgorithms": [
+            "ES256K",
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "did:jwk",
+            "did:ebsi",
+            "jwk",
+            "did:web"
+          ]
+        },
+        {
+          "configurationId": "RSIN_jwt_vc_json",
+          "displayName": "RSIN",
+          "vcFormat": "vcdm_1_1",
+          "signingAlgorithms": [
+            "ES256K",
+            "ES256"
+          ],
+          "proofTypes": [
+            "jwt"
+          ],
+          "cryptographicBindingMethods": [
+            "did:jwk",
+            "did:ebsi",
+            "jwk",
+            "did:web"
+          ]
+        }
+      ],
       "supportedWallets": [],
       "firstSeenAt": "2026-03-16T14:36:01.417Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
-      "metadataFetchError": "fetch failed"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:lutra:playground:test",
@@ -8171,7 +9524,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-10-13T20:43:47.252Z",
       "updatedAt": "2026-10-13T23:39:32+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:mosip:insurance:test",
@@ -8195,7 +9548,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-20T15:48:38.832Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -8411,7 +9764,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-20T15:19:21.293Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:namirial:wallet-studio:test",
@@ -8653,7 +10006,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-18T12:08:33.802Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:procivis:eudi-trial:test",
@@ -9450,7 +10803,7 @@
       ],
       "firstSeenAt": "2026-11-23T18:09:54.064Z",
       "updatedAt": "2026-11-23T19:08:48+01:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:provenant:vlei:production",
@@ -9544,7 +10897,7 @@
       ],
       "firstSeenAt": "2026-04-23T05:53:21.448Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:reeco:dppissuer:test",
@@ -9585,7 +10938,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-12-08T09:48:49.787Z",
       "updatedAt": "2026-12-08T09:49:34Z",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:sheca:vlei:production",
@@ -9679,7 +11032,7 @@
       ],
       "firstSeenAt": "2026-04-23T05:32:23.165Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:swiyu:beta-id:test",
@@ -9719,7 +11072,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-21T16:59:22.876Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:talao:acnliwayop:test",
@@ -9845,7 +11198,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-21T17:43:39.905Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:thales:unfold:test",
@@ -10023,7 +11376,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-22T19:41:04.052Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:toppan:goid:test",
@@ -10103,7 +11456,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-22T19:20:00.820Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:toppan:vlei:production",
@@ -10196,7 +11549,7 @@
       ],
       "firstSeenAt": "2026-04-23T05:42:20.316Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:tradego:vlei:production",
@@ -10289,7 +11642,7 @@
       ],
       "firstSeenAt": "2026-04-23T05:37:57.208Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:verana:verana-playground-issuer-novara:test",
@@ -10341,7 +11694,7 @@
       ],
       "firstSeenAt": "2026-08-17T17:22:27.739Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10394,7 +11747,7 @@
       ],
       "firstSeenAt": "2026-08-17T17:28:15.008Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10446,7 +11799,7 @@
       ],
       "firstSeenAt": "2026-08-17T17:28:15.008Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10522,7 +11875,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:verana:verana-playground-demo-anchor:test",
@@ -10572,7 +11925,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:verana:verana-playground-demo-issuer-accredited:test",
@@ -10622,7 +11975,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10673,7 +12026,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10724,7 +12077,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10801,7 +12154,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10901,7 +12254,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10976,7 +12329,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:verana:verana-playground-vesta-anchor:test",
@@ -11051,7 +12404,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11103,7 +12456,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11154,7 +12507,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:verana:verana-playground-vesta-nordics:test",
@@ -11204,7 +12557,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:verana:verana-playground-normacert:test",
@@ -11255,7 +12608,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:verana:verana-playground-iso-certification:test",
@@ -11305,7 +12658,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:verana:verana-playground-business-registry:test",
@@ -11329,7 +12682,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-08-20T16:06:45.910Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11354,7 +12707,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-08-20T16:06:45.910Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11379,7 +12732,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-08-20T16:06:45.910Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11404,7 +12757,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-08-20T16:06:45.910Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z",
+      "fetchedAt": "2026-12-16T02:02:43.363Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11765,7 +13118,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-11-09T11:49:44.109Z",
       "updatedAt": "2026-11-09T11:27:10+01:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     },
     {
       "id": "issuer:xited:attesto:test",
@@ -11900,13 +13253,13 @@
       ],
       "firstSeenAt": "2026-12-10T22:10:35.643Z",
       "updatedAt": "2026-12-10T07:55:52+01:00",
-      "fetchedAt": "2026-12-15T01:00:35.223Z"
+      "fetchedAt": "2026-12-16T02:02:43.363Z"
     }
   ],
   "stats": {
     "totalIssuers": 83,
     "productionIssuers": 11,
     "totalOrganizations": 41,
-    "totalCredentialConfigurations": 451
+    "totalCredentialConfigurations": 513
   }
 }
