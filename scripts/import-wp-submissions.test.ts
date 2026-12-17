@@ -58,3 +58,19 @@ test('buildImportPlan rejects unsafe metadata and invalid issuer ids', () => {
   assert.equal(plan.groups.length, 0);
   assert.equal(plan.skipped.length, 1);
 });
+
+test('merge percent-encodes unicode http URLs', () => {
+  const entry = issuer('issuer:acme:first:production', 'First');
+  const issuerRecord = entry.document.issuers?.[0] as Record<string, unknown>;
+  issuerRecord.description = 'Issuer \u2013 demo';
+  issuerRecord.issuerWebsiteUrl = 'https://fides.community/app/uploads/2026/12/FIDES-catalog-media-\u2013-issuer.png';
+  const merged = mergeIssuerIntoCatalog(null, entry).issuers?.[0] as {
+    description: string;
+    issuerWebsiteUrl: string;
+  };
+  assert.equal(merged.description, 'Issuer \u2013 demo');
+  assert.equal(
+    merged.issuerWebsiteUrl,
+    'https://fides.community/app/uploads/2026/12/FIDES-catalog-media-%E2%80%93-issuer.png',
+  );
+});
