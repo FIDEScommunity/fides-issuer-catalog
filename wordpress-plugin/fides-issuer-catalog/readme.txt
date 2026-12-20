@@ -2,13 +2,18 @@
 Contributors: fideslabs
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.9.5
+Stable tag: 1.10.0
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
 OID4VCI issuer catalog with search, filters, and optional SSR/SEO via fides-community-tools-tiles.
 
 == Changelog ==
+
+= 1.10.0 =
+* Design pilot (fides-cx): server-rendered overview and detail for design="pilot", with /issuer/{id}/ record URLs and existing ?issuer= links redirected to that route.
+* Design pilot detail: issuer-level technical details, relation cards, likes on linked catalog items, catalog-linked credentials first, and a muted mark when a credential has no catalog reference.
+* Design pilot forms: Add and Update follow the CX form layout of the other catalogs.
 
 = 1.9.5 =
 * Sync shared catalog UI (tiles 1.13.76): outbound links in the modal now carry utm_source=fides.community, utm_medium=referral and utm_campaign=<type>_catalog so receiving sites can see FIDES as the source. Links that already have a utm_source, links to fides.community and mailto links are left alone. Set window.fidesCatalogOutboundUtm = false to switch it off.

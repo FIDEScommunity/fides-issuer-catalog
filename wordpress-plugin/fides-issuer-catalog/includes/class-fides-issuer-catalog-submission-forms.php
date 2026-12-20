@@ -57,12 +57,33 @@ if (! class_exists('Fides_Issuer_Catalog_Submission_Forms')) {
             }
             if (! is_user_logged_in()) {
                 wp_enqueue_style('fides-issuer-form');
-                return sprintf(
-                    '<div class="fides-use-case-card"><p>%s</p><p><a class="fides-issuer-form-login-link" href="%s">%s</a></p></div>',
-                    esc_html__('You must be signed in to submit issuer catalog changes.', 'fides-issuer-catalog'),
-                    esc_url(self::form_login_url()),
-                    esc_html__('Sign in to continue', 'fides-issuer-catalog')
-                );
+                if (wp_style_is('fides-design-system', 'registered')) {
+                    wp_enqueue_style('fides-design-system');
+                }
+                $overview = class_exists('Fides_Issuer_Design')
+                    ? Fides_Issuer_Design::listing_url()
+                    : home_url('/fides-design-pilot/issuers/');
+                $explorer = class_exists('Fides_DS_Site_Shell')
+                    ? Fides_DS_Site_Shell::url('/ecosystem-explorer/')
+                    : home_url('/ecosystem-explorer/');
+                $title    = $mode === 'update'
+                    ? __('Update issuer', 'fides-issuer-catalog')
+                    : __('Add an issuer', 'fides-issuer-catalog');
+                $crumbs   = class_exists('Fides_DS_Page_Header')
+                    ? Fides_DS_Page_Header::crumbs(array(
+                        array('label' => 'Ecosystem Explorer', 'url' => $explorer),
+                        array('label' => 'Issuers', 'url' => $overview),
+                        array('label' => $title, 'url' => ''),
+                    ), 'fides-cx-crumbs fides-cxf-crumbs')
+                    : '';
+                return $crumbs
+                    . '<div class="fides-use-case-card fides-cxf-signin">'
+                    . '<p class="fides-cxf-back"><a href="' . esc_url($overview) . '"><span aria-hidden="true">←</span> ' . esc_html__('Back to Issuers', 'fides-issuer-catalog') . '</a></p>'
+                    . '<h1 class="fides-cxf-intro__title">' . esc_html($title) . '</h1>'
+                    . '<p>' . esc_html__('You must be signed in to submit issuer catalog changes.', 'fides-issuer-catalog') . '</p>'
+                    . '<p><a class="fides-issuer-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html__('Sign in to continue', 'fides-issuer-catalog') . '</a></p>'
+                    . '<p><a class="fides-cxf-cancel" href="' . esc_url($overview) . '">' . esc_html__('Cancel', 'fides-issuer-catalog') . '</a></p>'
+                    . '</div>';
             }
             $preselect = (string) ($extra['preselectIssuerId'] ?? '');
             if ($mode === 'update' && $preselect !== '' && class_exists('Fides_Catalog_Org_Tier')) {
@@ -85,7 +106,16 @@ if (! class_exists('Fides_Issuer_Catalog_Submission_Forms')) {
 
             wp_enqueue_style('fides-issuer-form');
             wp_enqueue_script('fides-issuer-form');
-            $user = wp_get_current_user();
+            if (wp_style_is('fides-design-system', 'registered')) {
+                wp_enqueue_style('fides-design-system');
+            }
+            $user     = wp_get_current_user();
+            $overview = class_exists('Fides_Issuer_Design')
+                ? Fides_Issuer_Design::listing_url()
+                : home_url('/fides-design-pilot/issuers/');
+            $explorer = class_exists('Fides_DS_Site_Shell')
+                ? Fides_DS_Site_Shell::url('/ecosystem-explorer/')
+                : home_url('/ecosystem-explorer/');
             $config = array_merge(
                 array(
                     'mode'              => $mode === 'update' ? 'update' : 'create',
@@ -95,6 +125,16 @@ if (! class_exists('Fides_Issuer_Catalog_Submission_Forms')) {
                     'preselectIssuerId' => '',
                     'environments'      => Fides_Issuer_Catalog_Submission_Adapter::ENVIRONMENTS,
                     'protocols'         => Fides_Issuer_Catalog_Submission_Adapter::PROTOCOLS,
+                    'explorerUrl'       => esc_url_raw($explorer),
+                    'overviewUrl'       => esc_url_raw($overview),
+                    'backHref'          => esc_url_raw($overview),
+                    'recordUrlBase'     => esc_url_raw(home_url(class_exists('Fides_Issuer_Design') ? Fides_Issuer_Design::DETAIL_PATH : '/issuer/')),
+                    'pageTitle'         => $mode === 'update'
+                        ? __('Update issuer', 'fides-issuer-catalog')
+                        : __('Add an issuer', 'fides-issuer-catalog'),
+                    'pageLead'          => $mode === 'update'
+                        ? __('Propose changes to an existing catalog listing. Every change is reviewed before publication.', 'fides-issuer-catalog')
+                        : __('Submit a new issuer for review before it appears in the catalog.', 'fides-issuer-catalog'),
                 ),
                 $extra
             );
@@ -104,7 +144,7 @@ if (! class_exists('Fides_Issuer_Catalog_Submission_Forms')) {
                 'before'
             );
             $id = $mode === 'update' ? 'fides-issuer-update-form-root' : 'fides-issuer-submit-form-root';
-            return '<div id="' . esc_attr($id) . '" class="fides-issuer-submission-root"></div>';
+            return '<div id="' . esc_attr($id) . '" class="fides-issuer-submission-root fides-cxf fides-cxf--' . esc_attr($mode === 'update' ? 'update' : 'create') . '"></div>';
         }
 
         public static function form_login_url(): string {
@@ -119,7 +159,15 @@ if (! class_exists('Fides_Issuer_Catalog_Submission_Forms')) {
         }
 
         private static function normalize_issuer_id($raw): string {
-            $id = sanitize_text_field(trim((string) $raw));
+            $id = trim((string) $raw);
+            for ($i = 0; $i < 2; $i++) {
+                $decoded = rawurldecode($id);
+                if ($decoded === $id) {
+                    break;
+                }
+                $id = $decoded;
+            }
+            $id = sanitize_text_field($id);
             return $id !== '' && preg_match(Fides_Issuer_Catalog_Submission_Adapter::ID_PATTERN, $id) ? $id : '';
         }
     }

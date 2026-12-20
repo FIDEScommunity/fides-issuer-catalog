@@ -96,6 +96,10 @@ if (! class_exists('Fides_Issuer_Catalog_SSR')) {
                     'description_field' => 'description',
                     'logo_field'        => 'logoUri',
                     'detail_param'      => 'issuer',
+                    'pretty_path'       => class_exists('Fides_Issuer_Design') && Fides_Issuer_Design::detail_page_id() > 0
+                        ? Fides_Issuer_Design::DETAIL_PATH
+                        : '',
+                    'localized_pretty_path' => true,
                     'pages'             => array(
                         'main' => self::catalog_path(),
                     ),
@@ -139,6 +143,12 @@ if (! class_exists('Fides_Issuer_Catalog_SSR')) {
             }
 
             protected function listing_page_url(string $page_slug): string {
+                if (class_exists('Fides_Issuer_Design')) {
+                    $pilot = Fides_Issuer_Design::listing_url();
+                    if (is_string($pilot) && $pilot !== '') {
+                        return $pilot;
+                    }
+                }
                 return home_url(self::catalog_path());
             }
 
