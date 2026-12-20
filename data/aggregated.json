@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.4.0",
   "catalogType": "issuer-catalog",
-  "lastUpdated": "2026-12-19T11:41:30.807Z",
+  "lastUpdated": "2026-12-20T11:49:15.918Z",
   "issuers": [
     {
       "id": "issuer:a4advisory:unfold-playground:test",
@@ -349,7 +349,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-09-29T08:58:45.551Z",
       "updatedAt": "2026-09-29T10:58:26+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:accurey:shareholder:test",
@@ -369,183 +369,7 @@
       "description": "Issues the ACC-SHAREHOLDER-1 shareholding attestation in SD-JWT VC and mdoc. The attestation is minted from the register on demand and is valid for 48 hours.",
       "issuerWebsiteUrl": "https://issuer.accurey.com/",
       "projectContext": "France Identité EUDIW Unfold playground",
-      "credentialConfigurations": [
-        {
-          "configurationId": "acc_shareholder_mdoc",
-          "displayName": "Accurey Shareholder Credential",
-          "vcFormat": "mdoc",
-          "docType": "com.accurey.shareholder.1",
-          "signingAlgorithms": [
-            -7
-          ],
-          "proofTypes": [
-            "jwt",
-            "attestation"
-          ],
-          "cryptographicBindingMethods": [
-            "cose_key",
-            "jwk"
-          ],
-          "logoUri": "https://vct.accurey.com/assets/logocl.png"
-        },
-        {
-          "configurationId": "acc_shareholder_sd_jwt",
-          "displayName": "Accurey Shareholder Credential",
-          "vcFormat": "sd_jwt_vc",
-          "vct": "https://vct.accurey.com/shareholder/1",
-          "signingAlgorithms": [
-            "ES256"
-          ],
-          "proofTypes": [
-            "jwt",
-            "attestation"
-          ],
-          "cryptographicBindingMethods": [
-            "jwk"
-          ],
-          "logoUri": "https://vct.accurey.com/assets/logocl.png"
-        },
-        {
-          "configurationId": "acc_esop_mdoc",
-          "displayName": "Accurey Equity Incentive Credential",
-          "vcFormat": "mdoc",
-          "docType": "com.accurey.esop.1",
-          "signingAlgorithms": [
-            -7
-          ],
-          "proofTypes": [
-            "jwt",
-            "attestation"
-          ],
-          "cryptographicBindingMethods": [
-            "cose_key",
-            "jwk"
-          ],
-          "logoUri": "https://vct.accurey.com/assets/logocl.png"
-        },
-        {
-          "configurationId": "acc_esop_sd_jwt",
-          "displayName": "Accurey Equity Incentive Credential",
-          "vcFormat": "sd_jwt_vc",
-          "vct": "https://vct.accurey.com/esop/1",
-          "signingAlgorithms": [
-            "ES256"
-          ],
-          "proofTypes": [
-            "jwt",
-            "attestation"
-          ],
-          "cryptographicBindingMethods": [
-            "jwk"
-          ],
-          "logoUri": "https://vct.accurey.com/assets/logocl.png"
-        },
-        {
-          "configurationId": "acc_mandate_mdoc",
-          "displayName": "Accurey Corporate Mandate Credential",
-          "vcFormat": "mdoc",
-          "docType": "com.accurey.mandate.1",
-          "signingAlgorithms": [
-            -7
-          ],
-          "proofTypes": [
-            "jwt",
-            "attestation"
-          ],
-          "cryptographicBindingMethods": [
-            "cose_key",
-            "jwk"
-          ],
-          "logoUri": "https://vct.accurey.com/assets/logocl.png"
-        },
-        {
-          "configurationId": "acc_mandate_sd_jwt",
-          "displayName": "Accurey Corporate Mandate Credential",
-          "vcFormat": "sd_jwt_vc",
-          "vct": "https://vct.accurey.com/mandate/1",
-          "signingAlgorithms": [
-            "ES256"
-          ],
-          "proofTypes": [
-            "jwt",
-            "attestation"
-          ],
-          "cryptographicBindingMethods": [
-            "jwk"
-          ],
-          "logoUri": "https://vct.accurey.com/assets/logocl.png"
-        },
-        {
-          "configurationId": "acc_subscription_mdoc",
-          "displayName": "Accurey Capital Transaction Credential",
-          "vcFormat": "mdoc",
-          "docType": "com.accurey.subscription.1",
-          "signingAlgorithms": [
-            -7
-          ],
-          "proofTypes": [
-            "jwt",
-            "attestation"
-          ],
-          "cryptographicBindingMethods": [
-            "cose_key",
-            "jwk"
-          ],
-          "logoUri": "https://vct.accurey.com/assets/logocl.png"
-        },
-        {
-          "configurationId": "acc_subscription_sd_jwt",
-          "displayName": "Accurey Capital Transaction Credential",
-          "vcFormat": "sd_jwt_vc",
-          "vct": "https://vct.accurey.com/subscription/1",
-          "signingAlgorithms": [
-            "ES256"
-          ],
-          "proofTypes": [
-            "jwt",
-            "attestation"
-          ],
-          "cryptographicBindingMethods": [
-            "jwk"
-          ],
-          "logoUri": "https://vct.accurey.com/assets/logocl.png"
-        },
-        {
-          "configurationId": "acc_investor_status_mdoc",
-          "displayName": "Accurey Investor Status Credential",
-          "vcFormat": "mdoc",
-          "docType": "com.accurey.investor_status.1",
-          "signingAlgorithms": [
-            -7
-          ],
-          "proofTypes": [
-            "jwt",
-            "attestation"
-          ],
-          "cryptographicBindingMethods": [
-            "cose_key",
-            "jwk"
-          ],
-          "logoUri": "https://vct.accurey.com/assets/logocl.png"
-        },
-        {
-          "configurationId": "acc_investor_status_sd_jwt",
-          "displayName": "Accurey Investor Status Credential",
-          "vcFormat": "sd_jwt_vc",
-          "vct": "https://vct.accurey.com/investor-status/1",
-          "signingAlgorithms": [
-            "ES256"
-          ],
-          "proofTypes": [
-            "jwt",
-            "attestation"
-          ],
-          "cryptographicBindingMethods": [
-            "jwk"
-          ],
-          "logoUri": "https://vct.accurey.com/assets/logocl.png"
-        }
-      ],
+      "credentialConfigurations": [],
       "supportedWallets": [
         {
           "id": "france-identite",
@@ -554,7 +378,8 @@
       ],
       "firstSeenAt": "2026-11-24T17:13:59.857Z",
       "updatedAt": "2026-11-23T19:08:48+01:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
+      "metadataFetchError": "This operation was aborted"
     },
     {
       "id": "issuer:aloahalimited:codeb-issuer:test",
@@ -1575,7 +1400,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-12-12T18:37:53.013Z",
       "updatedAt": "2026-12-12T18:38:29Z",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:animo:bundesdruckerei:test",
@@ -1812,7 +1637,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-18T12:08:33.802Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:animo:rdw:test",
@@ -1892,7 +1717,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-18T12:08:33.802Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:animo:telorg:test",
@@ -2023,7 +1848,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-18T12:08:33.802Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:aruba:wallet:test",
@@ -2811,7 +2636,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-22T19:37:02.594Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:authologic:poc:test",
@@ -3467,7 +3292,7 @@
       ],
       "firstSeenAt": "2026-11-23T18:09:54.064Z",
       "updatedAt": "2026-11-23T19:08:48+01:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:credenco:belastingdienst:test",
@@ -3584,7 +3409,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-16T14:36:01.417Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:blokverse:playground:test",
@@ -3779,7 +3604,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-10-20T11:09:41.956Z",
       "updatedAt": "2026-10-20T10:12:46+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:certizen:vlei:production",
@@ -3873,7 +3698,7 @@
       ],
       "firstSeenAt": "2026-04-23T07:19:38.014Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:cfca:vlei:production",
@@ -3967,7 +3792,7 @@
       ],
       "firstSeenAt": "2026-04-23T05:52:21.519Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:credenco:tulip:test",
@@ -4029,7 +3854,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-20T08:33:47.815Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:eduwallet:uvh:test",
@@ -4057,7 +3882,7 @@
       ],
       "firstSeenAt": "2026-07-09T13:10:12.907Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -4086,7 +3911,7 @@
       ],
       "firstSeenAt": "2026-07-09T13:10:12.907Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -4115,7 +3940,7 @@
       ],
       "firstSeenAt": "2026-07-09T13:10:12.907Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -4144,7 +3969,7 @@
       ],
       "firstSeenAt": "2026-07-09T13:10:12.907Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -4173,7 +3998,7 @@
       ],
       "firstSeenAt": "2026-07-09T13:10:12.907Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -4202,7 +4027,7 @@
       ],
       "firstSeenAt": "2026-07-09T13:10:12.907Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -4992,7 +4817,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-16T14:36:01.417Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:fides:credential-issuer:test",
@@ -5416,7 +5241,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-12T20:07:58.852Z",
       "updatedAt": "2026-08-12T09:02:50Z",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:fides:mijnoverheid-issuer:test",
@@ -5525,7 +5350,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-12T20:11:57.399Z",
       "updatedAt": "2026-08-12T09:02:50Z",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:fides:fides-labs-issuer:test",
@@ -5609,7 +5434,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-05-21T14:04:37.030Z",
       "updatedAt": "2026-08-12T09:02:50Z",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:findynet:pension-demo-hovi:test",
@@ -5651,7 +5476,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-04-28T18:23:24.764Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:findynet:pension-demo-waltid:test",
@@ -5674,7 +5499,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-04-28T18:36:15.479Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 503 Service Temporarily Unavailable"
     },
     {
@@ -5698,7 +5523,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-04-28T18:39:25.499Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 502 Bad Gateway"
     },
     {
@@ -5743,7 +5568,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-04-28T18:43:25.977Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:findynet:pension-demo-gataca:test",
@@ -5766,7 +5591,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-05-05T12:10:23.288Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:findynet:pension-demo-procivis:test",
@@ -5814,7 +5639,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-05-05T13:00:02.914Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:findynet:ips-procivis:test",
@@ -5862,7 +5687,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-05-05T13:00:02.914Z",
       "updatedAt": "2026-05-05T16:15:30+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:finema:vlei:production",
@@ -5956,7 +5781,7 @@
       ],
       "firstSeenAt": "2026-04-23T05:51:43.465Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:france:playground:test",
@@ -6150,7 +5975,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-10-13T20:41:39.560Z",
       "updatedAt": "2026-10-13T23:39:32+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:france:custom-issuer:test",
@@ -6734,7 +6559,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-10-13T20:41:39.560Z",
       "updatedAt": "2026-10-13T23:39:32+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:gleif:vlei-root:production",
@@ -6782,7 +6607,7 @@
       ],
       "firstSeenAt": "2026-04-23T08:25:05.204Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:globalvlei:vlei:production",
@@ -6876,7 +6701,7 @@
       ],
       "firstSeenAt": "2026-04-23T07:32:35.459Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:hovi:eudi-playground:test",
@@ -7447,7 +7272,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-18T12:08:33.802Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:iata:indigo:production",
@@ -7520,7 +7345,7 @@
       ],
       "firstSeenAt": "2026-04-22T14:03:52.578Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:iata:british-airways:production",
@@ -7593,7 +7418,7 @@
       ],
       "firstSeenAt": "2026-04-22T14:03:52.578Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:iata:japan-airlines:production",
@@ -7666,7 +7491,7 @@
       ],
       "firstSeenAt": "2026-04-22T14:03:52.578Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:iata:air-new-zealand:production",
@@ -7739,7 +7564,7 @@
       ],
       "firstSeenAt": "2026-04-22T14:03:52.578Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:igrant:demo:test",
@@ -7780,7 +7605,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-21T17:24:16.301Z",
       "updatedAt": "2026-10-22T12:08:46Z",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:igrant:playground:test",
@@ -7883,7 +7708,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-05-18T05:15:29.773Z",
       "updatedAt": "2026-10-22T12:08:46Z",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:igrant:webuildcorporateshop:production",
@@ -7934,7 +7759,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-08-20T16:06:45.910Z",
       "updatedAt": "2026-10-22T12:08:46Z",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:ingroupe:aptitude:test",
@@ -7958,7 +7783,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-10-13T20:43:47.252Z",
       "updatedAt": "2026-10-13T23:39:32+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "This operation was aborted"
     },
     {
@@ -8090,7 +7915,7 @@
       ],
       "firstSeenAt": "2026-07-15T06:00:43.266Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:credenco:kvk:test",
@@ -8253,7 +8078,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-16T14:36:01.417Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:lutra:playground:test",
@@ -8384,7 +8209,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-10-13T20:43:47.252Z",
       "updatedAt": "2026-10-13T23:39:32+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:mosip:insurance:test",
@@ -8408,7 +8233,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-20T15:48:38.832Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -8624,7 +8449,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-20T15:19:21.293Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:namirial:wallet-studio:test",
@@ -8866,7 +8691,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-18T12:08:33.802Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:procivis:eudi-trial:test",
@@ -9663,7 +9488,7 @@
       ],
       "firstSeenAt": "2026-11-23T18:09:54.064Z",
       "updatedAt": "2026-11-23T19:08:48+01:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:provenant:vlei:production",
@@ -9757,7 +9582,7 @@
       ],
       "firstSeenAt": "2026-04-23T05:53:21.448Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:reeco:dppissuer:test",
@@ -9798,7 +9623,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-12-08T09:48:49.787Z",
       "updatedAt": "2026-12-08T09:49:34Z",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:sheca:vlei:production",
@@ -9892,7 +9717,7 @@
       ],
       "firstSeenAt": "2026-04-23T05:32:23.165Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:swiyu:beta-id:test",
@@ -9932,7 +9757,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-21T16:59:22.876Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:talao:acnliwayop:test",
@@ -10058,7 +9883,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-21T17:43:39.905Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:thales:unfold:test",
@@ -10236,7 +10061,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-22T19:41:04.052Z",
       "updatedAt": "2026-04-22T17:29:34+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:toppan:goid:test",
@@ -10316,7 +10141,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-03-22T19:20:00.820Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:toppan:vlei:production",
@@ -10409,7 +10234,7 @@
       ],
       "firstSeenAt": "2026-04-23T05:42:20.316Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:tradego:vlei:production",
@@ -10502,7 +10327,7 @@
       ],
       "firstSeenAt": "2026-04-23T05:37:57.208Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:verana:verana-playground-issuer-novara:test",
@@ -10554,7 +10379,7 @@
       ],
       "firstSeenAt": "2026-08-17T17:22:27.739Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10607,7 +10432,7 @@
       ],
       "firstSeenAt": "2026-08-17T17:28:15.008Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10659,7 +10484,7 @@
       ],
       "firstSeenAt": "2026-08-17T17:28:15.008Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10735,7 +10560,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:verana:verana-playground-demo-anchor:test",
@@ -10785,7 +10610,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:verana:verana-playground-demo-issuer-accredited:test",
@@ -10835,7 +10660,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10886,7 +10711,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -10937,7 +10762,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11014,7 +10839,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11114,7 +10939,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11189,7 +11014,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:verana:verana-playground-vesta-anchor:test",
@@ -11264,7 +11089,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11316,7 +11141,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11367,7 +11192,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:verana:verana-playground-vesta-nordics:test",
@@ -11417,7 +11242,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:verana:verana-playground-normacert:test",
@@ -11468,7 +11293,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:verana:verana-playground-iso-certification:test",
@@ -11518,7 +11343,7 @@
       ],
       "firstSeenAt": "2026-08-18T14:46:51.844Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:verana:verana-playground-business-registry:test",
@@ -11542,7 +11367,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-08-20T16:06:45.910Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11567,7 +11392,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-08-20T16:06:45.910Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11592,7 +11417,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-08-20T16:06:45.910Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11617,7 +11442,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-08-20T16:06:45.910Z",
       "updatedAt": "2026-10-13T08:37:22+02:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z",
+      "fetchedAt": "2026-12-20T11:49:15.918Z",
       "metadataFetchError": "HTTP 404 Not Found"
     },
     {
@@ -11978,7 +11803,7 @@
       "supportedWallets": [],
       "firstSeenAt": "2026-11-09T11:49:44.109Z",
       "updatedAt": "2026-11-09T11:27:10+01:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     },
     {
       "id": "issuer:xited:attesto:test",
@@ -12113,13 +11938,13 @@
       ],
       "firstSeenAt": "2026-12-10T22:10:35.643Z",
       "updatedAt": "2026-12-10T07:55:52+01:00",
-      "fetchedAt": "2026-12-19T11:41:30.807Z"
+      "fetchedAt": "2026-12-20T11:49:15.918Z"
     }
   ],
   "stats": {
     "totalIssuers": 83,
     "productionIssuers": 11,
     "totalOrganizations": 41,
-    "totalCredentialConfigurations": 463
+    "totalCredentialConfigurations": 453
   }
 }
