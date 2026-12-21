@@ -251,11 +251,23 @@ final class Fides_Issuer_Detail_Page {
         );
         $rows = array();
         foreach ($groups as $group) {
+            $identifiers = array();
+            foreach ($group['identifiers'] as $identifier) {
+                $value = trim((string) ($identifier['value'] ?? ''));
+                if ($value === '' || strcasecmp($value, (string) $group['name']) === 0) {
+                    continue;
+                }
+                $identifiers[] = array(
+                    'label' => (string) ($identifier['label'] ?? ''),
+                    'value' => $value,
+                );
+            }
             $rows[] = array(
-                'name'  => (string) $group['name'],
-                'url'   => (string) $group['url'],
-                'meta'  => implode(' · ', $group['formats']),
-                'image' => '',
+                'name'        => (string) $group['name'],
+                'url'         => (string) $group['url'],
+                'meta'        => '',
+                'identifiers' => $identifiers,
+                'image'       => '',
                 'icon'  => ! empty($group['linked'])
                     ? self::subject_type_icon((string) ($group['subjectType'] ?? ''))
                     : self::unlinked_reference_icon(),
@@ -458,7 +470,41 @@ final class Fides_Issuer_Detail_Page {
         return $html . '</section>';
     }
 
-    /** @param array{name:string,url:string,meta:string,image:string,icon?:string,like_count?:int} $row */
+    /**
+     * Subtitle under the relation name. Credential rows pass docType and VCT;
+     * other rows pass a single organisation or provider name.
+     *
+     * @param array<string, mixed> $row
+     */
+    private static function relation_provider_html(array $row): string {
+        $identifiers = is_array($row['identifiers'] ?? null) ? $row['identifiers'] : array();
+        if ($identifiers) {
+            $plain = array();
+            $bits  = array();
+            foreach ($identifiers as $identifier) {
+                if (! is_array($identifier)) {
+                    continue;
+                }
+                $value = trim((string) ($identifier['value'] ?? ''));
+                if ($value === '') {
+                    continue;
+                }
+                $plain[] = $value;
+                $bits[]  = '<span data-no-translation>' . esc_html($value) . '</span>';
+            }
+            if ($bits) {
+                $html = '';
+                foreach ($bits as $index => $bit) {
+                    $html .= '<span class="fides-cx-wallet__provider" title="' . esc_attr($plain[ $index ]) . '">' . $bit . '</span>';
+                }
+                return $html;
+            }
+        }
+        $meta = trim((string) ($row['meta'] ?? ''));
+        return $meta !== '' ? '<span class="fides-cx-wallet__provider">' . esc_html($meta) . '</span>' : '';
+    }
+
+    /** @param array{name:string,url:string,meta:string,image:string,icon?:string,like_count?:int,identifiers?:list<array{label:string,value:string}>} $row */
     private static function relation_card(array $row, bool $media): string {
         $initial = $row['name'] !== '' ? mb_strtoupper(mb_substr($row['name'], 0, 1)) : '?';
         $icon    = trim((string) ($row['icon'] ?? ''));
@@ -478,9 +524,10 @@ final class Fides_Issuer_Detail_Page {
         $unlinked_note = str_contains($icon, 'fides-issuer-unlinked-icon')
             ? '<span class="fides-ds-visually-hidden">No catalog reference</span>'
             : '';
+        $provider = self::relation_provider_html($row);
         $inner = '<span class="' . esc_attr($logo_class) . '">' . $mark . '</span>'
             . '<span class="fides-cx-wallet__text"><span class="fides-cx-wallet__name fides-relation-card__title">' . esc_html($row['name']) . '</span>'
-            . ($row['meta'] !== '' ? '<span class="fides-cx-wallet__provider">' . esc_html($row['meta']) . '</span>' : '')
+            . $provider
             . $unlinked_note
             . '</span>';
         if ($row['url'] !== '') {

@@ -97,7 +97,7 @@ if (! class_exists('Fides_Issuer_Catalog_SSR')) {
                     'logo_field'        => 'logoUri',
                     'detail_param'      => 'issuer',
                     'pretty_path'       => class_exists('Fides_Issuer_Design') && Fides_Issuer_Design::detail_page_id() > 0
-                        ? Fides_Issuer_Design::DETAIL_PATH
+                        ? self::pilot_pretty_path()
                         : '',
                     'localized_pretty_path' => true,
                     'pages'             => array(
@@ -117,6 +117,17 @@ if (! class_exists('Fides_Issuer_Catalog_SSR')) {
                     'default'           => self::DEFAULT_CATALOG_PATH,
                     'sanitize_callback' => array(__CLASS__, 'sanitize_path'),
                 ));
+            }
+
+            /** Path of the design-pilot detail page, including a subdirectory such as /design-review. */
+            private static function pilot_pretty_path(): string {
+                $base = Fides_Issuer_Design::pilot_detail_base();
+                $path = $base !== '' ? wp_parse_url($base, PHP_URL_PATH) : '';
+                if (is_string($path) && $path !== '') {
+                    return $path;
+                }
+                $home = wp_parse_url(home_url(Fides_Issuer_Design::DETAIL_PATH), PHP_URL_PATH);
+                return is_string($home) && $home !== '' ? $home : Fides_Issuer_Design::DETAIL_PATH;
             }
 
             public static function sanitize_path($value): string {

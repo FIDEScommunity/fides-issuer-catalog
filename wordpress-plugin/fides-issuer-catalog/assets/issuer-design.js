@@ -755,7 +755,36 @@
 
   onReady(function () {
     Array.prototype.forEach.call(document.querySelectorAll(".fides-cx[data-cx-overview]"), initOverview);
+    initDetailTabs();
   });
+
+  /* Phone section nav stays horizontally scrollable; keep the current section in view and show that more tabs follow. */
+  function initDetailTabs() {
+    var nav = document.querySelector(".fides-cx-issuer-detail [data-cx-tabs]");
+    var list = nav ? nav.querySelector("ul") : null;
+    if (!nav || !list) return;
+    var lastCurrent = "";
+    function sync(keepPlace) {
+      var max = list.scrollWidth - list.clientWidth;
+      nav.classList.toggle("is-scrollable", max > 4);
+      nav.classList.toggle("is-scroll-end", list.scrollLeft >= max - 4);
+      var current = nav.querySelector('a[aria-current="true"]');
+      var href = current ? current.getAttribute("href") : "";
+      if (!keepPlace && current && max > 4 && href !== lastCurrent) {
+        lastCurrent = href;
+        var left = current.offsetLeft;
+        var right = left + current.offsetWidth;
+        if (left < list.scrollLeft + 8) list.scrollLeft = Math.max(0, left - 12);
+        else if (right > list.scrollLeft + list.clientWidth - 28) list.scrollLeft = right - list.clientWidth + 28;
+      }
+    }
+    list.addEventListener("scroll", function () { sync(true); }, { passive: true });
+    window.addEventListener("resize", function () { sync(false); });
+    if ("MutationObserver" in window) {
+      new MutationObserver(function () { sync(false); }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
+    }
+    sync(false);
+  }
 
 
 

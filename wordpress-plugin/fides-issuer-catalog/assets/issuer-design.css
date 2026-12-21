@@ -24,6 +24,12 @@
   line-height: 1.125rem;
 }
 
+/* A credential can carry both a docType and a VCT. Each value gets its own line; the row grows instead of hiding the second one. */
+.fides-cx-issuer-detail #credentials .fides-cx-wallet {
+  height: auto;
+  min-height: 72px;
+}
+
 .fides-issuer-overview {
   align-items: start;
 }
@@ -115,6 +121,39 @@
 }
 
 @media (max-width: 1023.98px) {
+  .fides-cx-issuer-detail .fides-cx-tabs {
+    position: sticky;
+  }
+
+  .fides-cx-issuer-detail .fides-cx-tabs ul {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 12px;
+    scrollbar-width: thin;
+    padding-right: 28px;
+  }
+
+  .fides-cx-issuer-detail .fides-cx-tabs a {
+    flex: 0 0 auto;
+  }
+
+  .fides-cx-issuer-detail .fides-cx-tabs.is-scrollable::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 1px;
+    width: 36px;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff 70%);
+  }
+
+  .fides-cx-issuer-detail .fides-cx-tabs.is-scrollable.is-scroll-end::after {
+    display: none;
+  }
+
   .fides-issuer-overview {
     display: flex;
     flex-direction: column;

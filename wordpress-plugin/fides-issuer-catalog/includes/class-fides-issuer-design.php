@@ -162,13 +162,19 @@ final class Fides_Issuer_Design {
         add_action('wp_enqueue_scripts', array(__CLASS__, 'register_assets'), 24);
         add_action('wp_enqueue_scripts', array(__CLASS__, 'enqueue_for_current_post'), 25);
         add_action('template_redirect', array(__CLASS__, 'redirect_to_detail_route'), 5);
+        add_action('template_redirect', array(__CLASS__, 'prepare_canonical'), 20);
         add_filter('get_canonical_url', array(__CLASS__, 'filter_canonical_url'), 20, 2);
+        add_filter('wpseo_frontend_presenters', array(__CLASS__, 'filter_yoast_presenters'), 20);
         add_filter('document_title_parts', array(__CLASS__, 'filter_title_parts'), 20);
         add_filter('pre_get_document_title', array(__CLASS__, 'filter_document_title'), 30);
         add_filter('wp_robots', array(__CLASS__, 'filter_robots'), 20);
         add_filter('fides_catalog_seo_description_for', array(__CLASS__, 'filter_seo_description'), 20, 3);
         add_action('wp_head', array(__CLASS__, 'render_share_meta'), 99);
         add_action('wp_head', array(__CLASS__, 'render_og_locale'), 100);
+        // Yoast prints no rel=canonical when its robots are noindex. The catalog
+        // still names the record or overview URL, without a second canonical.
+        add_action('wp_head', array(__CLASS__, 'render_canonical'), 1);
+        add_action('wp_head', array(__CLASS__, 'render_record_jsonld'), 30);
         foreach (array(
             'wpseo_title'               => 'filter_document_title',
             'wpseo_canonical'           => 'filter_yoast_canonical',
@@ -179,6 +185,8 @@ final class Fides_Issuer_Design {
             'wpseo_twitter_title'       => 'filter_yoast_og_title',
             'wpseo_opengraph_url'       => 'filter_yoast_canonical',
             'wpseo_twitter_url'         => 'filter_yoast_canonical',
+            'wpseo_schema_webpage'      => 'filter_yoast_schema_webpage',
+            'wpseo_schema_breadcrumb'   => 'filter_yoast_schema_breadcrumb',
         ) as $hook => $method) {
             add_filter($hook, array(__CLASS__, $method), 100);
         }
@@ -412,6 +420,181 @@ final class Fides_Issuer_Design {
         return self::on_overview_page() ? self::OVERVIEW_TITLE : $title;
     }
 
+    /**
+     * Yoast describes the WordPress template page. Point the WebPage node at the
+     * issuer record or the plain overview, and keep one graph.
+     *
+     * @param mixed $data
+     * @return mixed
+     */
+    public static function filter_yoast_schema_webpage($data) {
+        if (! is_array($data)) {
+            return $data;
+        }
+        $seo = self::seo_page();
+        if ($seo === null) {
+            return $data;
+        }
+        $url = $seo['url'];
+        if (isset($data['@id'])) {
+            $data['@id'] = $url . '#webpage';
+        }
+        $data['url']  = $url;
+        $data['name'] = $seo['name'];
+        if ($seo['description'] !== '') {
+            $data['description'] = $seo['description'];
+        } else {
+            unset($data['description']);
+        }
+        unset($data['primaryImageOfPage'], $data['image'], $data['thumbnailUrl']);
+        if (isset($data['breadcrumb']) && is_array($data['breadcrumb'])) {
+            $data['breadcrumb']['@id'] = $url . '#breadcrumb';
+        }
+        if ($seo['record']) {
+            $data['@type']      = 'ItemPage';
+            $data['mainEntity'] = array('@id' => $url . '#entity');
+        }
+        if (isset($data['potentialAction']) && is_array($data['potentialAction'])) {
+            foreach ($data['potentialAction'] as $i => $action) {
+                if (! is_array($action) || ! isset($action['target'])) {
+                    continue;
+                }
+                $data['potentialAction'][ $i ]['target'] = is_array($action['target']) ? array($url) : $url;
+            }
+        }
+        return $data;
+    }
+
+    /**
+     * The last Yoast crumb is the template page. Replace it with the record or overview.
+     *
+     * @param mixed $data
+     * @return mixed
+     */
+    public static function filter_yoast_schema_breadcrumb($data) {
+        if (! is_array($data)) {
+            return $data;
+        }
+        $seo = self::seo_page();
+        if ($seo === null) {
+            return $data;
+        }
+        $data['@id'] = $seo['url'] . '#breadcrumb';
+        if (! empty($data['itemListElement']) && is_array($data['itemListElement'])) {
+            $last = count($data['itemListElement']) - 1;
+            if (is_array($data['itemListElement'][ $last ])) {
+                $data['itemListElement'][ $last ]['name'] = $seo['name'];
+                unset($data['itemListElement'][ $last ]['item']);
+            }
+        }
+        return $data;
+    }
+
+    /**
+     * Canonical URL for the current overview or known record. Empty when this
+     * request is not one of those pages, or the record is unknown.
+     */
+    private static function seo_canonical_url(): string {
+        $seo = self::seo_page();
+        return $seo !== null ? $seo['url'] : '';
+    }
+
+    /**
+     * @return array{url:string,name:string,description:string,record:bool}|null
+     */
+    private static function seo_page(): ?array {
+        if (self::on_detail_route()) {
+            $item = self::routed_record();
+            if ($item === null) {
+                return null;
+            }
+            return array(
+                'url'         => self::detail_url((string) $item['id']),
+                'name'        => (string) $item['displayName'],
+                'description' => self::meta_description($item),
+                'record'      => true,
+            );
+        }
+        if (self::on_overview_page()) {
+            $url = self::overview_url();
+            if ($url === '') {
+                return null;
+            }
+            return array(
+                'url'         => $url,
+                'name'        => self::OVERVIEW_TITLE,
+                'description' => self::OVERVIEW_DESCRIPTION,
+                'record'      => false,
+            );
+        }
+        return null;
+    }
+
+    /** Keep one canonical owner: WordPress core when Yoast is absent, this plugin when Yoast is present. */
+    public static function prepare_canonical(): void {
+        if (! defined('WPSEO_VERSION') || self::seo_canonical_url() === '') {
+            return;
+        }
+        remove_action('wp_head', 'rel_canonical');
+    }
+
+    /**
+     * Yoast drops its canonical presenter output on noindex. The catalog prints the URL itself.
+     *
+     * @param mixed $presenters
+     * @return mixed
+     */
+    public static function filter_yoast_presenters($presenters) {
+        if (! is_array($presenters) || self::seo_canonical_url() === '') {
+            return $presenters;
+        }
+        return array_values(array_filter($presenters, static function ($presenter) {
+            return ! is_object($presenter) || ! is_a($presenter, 'Yoast\\WP\\SEO\\Presenters\\Canonical_Presenter');
+        }));
+    }
+
+    /** One canonical for the overview or a known record when Yoast owns the head. */
+    public static function render_canonical(): void {
+        if (! defined('WPSEO_VERSION')) {
+            return;
+        }
+        $url = self::seo_canonical_url();
+        if ($url === '') {
+            return;
+        }
+        echo '<link rel="canonical" href="' . esc_url($url) . "\" />\n";
+    }
+
+    /**
+     * Organization JSON-LD for a known issuer when the shared SEO core did not
+     * already print it. Yoast keeps the WebPage graph; this node is the record.
+     */
+    public static function render_record_jsonld(): void {
+        if (! self::on_detail_route() || self::core_prints_detail()) {
+            return;
+        }
+        $item = self::routed_record();
+        if ($item === null) {
+            return;
+        }
+        $url  = self::detail_url((string) $item['id']);
+        $org  = is_array($item['organization'] ?? null) ? $item['organization'] : array();
+        $data = array(
+            '@context'    => 'https://schema.org',
+            '@type'       => 'Organization',
+            '@id'         => $url . '#entity',
+            'name'        => (string) $item['displayName'],
+            'description' => self::meta_description($item),
+            'url'         => $url,
+            'mainEntityOfPage' => array('@type' => 'WebPage', '@id' => $url . '#webpage'),
+        );
+        $website = self::http_url_public((string) ($org['website'] ?? ''));
+        if ($website !== '') {
+            $data['sameAs'] = $website;
+        }
+        echo '<script type="application/ld+json">' . wp_json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>\n";
+    }
+
     public static function filter_seo_description($desc, $type = '', $item = array()) {
         if ($type !== 'issuer' || ! is_array($item)) {
             return $desc;
@@ -444,6 +627,9 @@ final class Fides_Issuer_Design {
         }
         if (self::on_detail_route() && self::routed_record() === null) {
             $robots['noindex'] = true;
+        }
+        if (self::on_overview_page() && class_exists('Fides_CX_Shell')) {
+            $robots = Fides_CX_Shell::robots_for_overview($robots);
         }
         return $robots;
     }
@@ -608,7 +794,7 @@ final class Fides_Issuer_Design {
     /**
      * Configurations grouped by catalog credential type, or by configuration when unlinked.
      *
-     * @return list<array{key:string,name:string,url:string,linked:bool,subjectType:string,formats:list<string>,configs:list<array<string,mixed>>}>
+     * @return list<array{key:string,name:string,url:string,linked:bool,subjectType:string,formats:list<string>,identifiers:list<array{label:string,value:string}>,configs:list<array<string,mixed>>}>
      */
     public static function credential_groups(array $item): array {
         $groups = array();
@@ -637,6 +823,7 @@ final class Fides_Issuer_Design {
                     'linked'      => $linked,
                     'subjectType' => $record ? trim((string) ($record['subjectType'] ?? '')) : '',
                     'formats'     => array(),
+                    'identifiers'=> array(),
                     'configs'     => array(),
                 );
             }
@@ -644,9 +831,35 @@ final class Fides_Issuer_Design {
             if ($format !== '' && ! in_array($format, $groups[ $key ]['formats'], true)) {
                 $groups[ $key ]['formats'][] = $format;
             }
+            foreach (self::configuration_type_identifiers($config) as $identifier) {
+                $id_key = $identifier['label'] . "\0" . $identifier['value'];
+                $groups[ $key ]['identifiers'][ $id_key ] = $identifier;
+            }
             $groups[ $key ]['configs'][] = $config;
         }
+        foreach ($groups as $key => $group) {
+            $groups[ $key ]['identifiers'] = array_values($group['identifiers']);
+        }
         return array_values($groups);
+    }
+
+    /**
+     * docType and VCT on one issuer configuration. The VC format stays in Specifications.
+     *
+     * @param array<string, mixed> $config
+     * @return list<array{label:string, value:string}>
+     */
+    public static function configuration_type_identifiers(array $config): array {
+        $rows = array();
+        $doc  = trim((string) ($config['docType'] ?? ''));
+        if ($doc !== '') {
+            $rows[] = array('label' => 'docType', 'value' => $doc);
+        }
+        $vct = trim((string) ($config['vct'] ?? ''));
+        if ($vct !== '') {
+            $rows[] = array('label' => 'VCT', 'value' => $vct);
+        }
+        return $rows;
     }
 
     public static function format_label(string $code): string {
@@ -1216,9 +1429,28 @@ final class Fides_Issuer_Design {
         $out = array();
         foreach (self::LEARN_LINKS as $link) {
             $url   = class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url($link[1]) : home_url($link[1]);
-            $out[] = array($link[0], $url);
+            $out[] = array(self::learn_page_title($url, $link[0]), $url);
         }
         return $out;
+    }
+
+    /** Use the destination page title when that Learn page exists on this site. */
+    private static function learn_page_title(string $url, string $fallback): string {
+        $id = url_to_postid($url);
+        if ($id <= 0) {
+            $path = (string) wp_parse_url($url, PHP_URL_PATH);
+            $home = (string) wp_parse_url(home_url('/'), PHP_URL_PATH);
+            if ($home !== '' && $home !== '/' && str_starts_with($path, untrailingslashit($home))) {
+                $path = substr($path, strlen(untrailingslashit($home)));
+            }
+            $page = get_page_by_path(trim($path, '/'));
+            $id   = $page instanceof WP_Post ? (int) $page->ID : 0;
+        }
+        if ($id <= 0) {
+            return $fallback;
+        }
+        $title = trim(html_entity_decode(wp_strip_all_tags(get_the_title($id)), ENT_QUOTES, 'UTF-8'));
+        return $title !== '' ? $title : $fallback;
     }
 
     public static function learn_url(): string {
