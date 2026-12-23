@@ -162,6 +162,7 @@ final class Fides_Issuer_Design {
         add_action('wp_enqueue_scripts', array(__CLASS__, 'register_assets'), 24);
         add_action('wp_enqueue_scripts', array(__CLASS__, 'enqueue_for_current_post'), 25);
         add_action('template_redirect', array(__CLASS__, 'redirect_to_detail_route'), 5);
+        add_action('template_redirect', array(__CLASS__, 'redirect_to_preferred_detail_url'), 6);
         add_action('template_redirect', array(__CLASS__, 'prepare_canonical'), 20);
         add_filter('get_canonical_url', array(__CLASS__, 'filter_canonical_url'), 20, 2);
         add_filter('wpseo_frontend_presenters', array(__CLASS__, 'filter_yoast_presenters'), 20);
@@ -190,7 +191,29 @@ final class Fides_Issuer_Design {
         ) as $hook => $method) {
             add_filter($hook, array(__CLASS__, $method), 100);
         }
+        add_filter('wpseo_opengraph_url', array(__CLASS__, 'filter_yoast_canonical'), 999);
+        add_filter('wpseo_twitter_url', array(__CLASS__, 'filter_yoast_canonical'), 999);
     }
+
+    /**
+     * Dutch interface text. TranslatePress covers strings already in its dictionary; these catalog labels are
+     * printed from PHP and stay English unless this map supplies them.
+     */
+    private const NL = array(
+        'Overview'           => 'Overzicht',
+        'Credentials issued' => 'Uitgegeven credentials',
+        'Use cases'          => 'Usecases',
+        'Supported wallets'  => 'Ondersteunde wallets',
+        'Relying parties'    => 'Vertrouwende partijen',
+        'Specifications'     => 'Specificaties',
+        'Learn more'         => 'Meer informatie',
+        'Last updated'       => 'Laatst bijgewerkt',
+        'View all'           => 'Alles bekijken',
+        'View less'          => 'Minder tonen',
+        'Issuers'            => 'Uitgevers',
+        'Issuer catalog'     => 'Uitgeverscatalogus',
+        'Issuer not found'   => 'Uitgever niet gevonden',
+    );
 
     public static function flush_cache(): void {
         self::$items             = null;
@@ -263,7 +286,24 @@ final class Fides_Issuer_Design {
         wp_enqueue_script(self::SCRIPT_HANDLE);
     }
 
+    /** True when the page is shown in Dutch (TranslatePress switches the locale on /nl/). */
+    public static function is_dutch(): bool {
+        foreach (array(function_exists('determine_locale') ? (string) determine_locale() : '', (string) get_locale()) as $locale) {
+            if ($locale !== '' && stripos($locale, 'nl') === 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static function translated(string $text, string $source = ''): string {
+        $key = $source !== '' ? $source : $text;
+        if (self::is_dutch() && isset(self::NL[ $key ])) {
+            return self::NL[ $key ];
+        }
+        if (self::is_dutch() && isset(self::NL[ $text ])) {
+            return self::NL[ $text ];
+        }
         return class_exists('Fides_CX_Shell') ? Fides_CX_Shell::translated($text, $source) : $text;
     }
 
@@ -352,7 +392,10 @@ final class Fides_Issuer_Design {
         }
         if (self::on_overview_page()) {
             $plain = self::overview_url();
-            return $plain !== '' ? $plain : $canonical_url;
+            if ($plain === '') {
+                return $canonical_url;
+            }
+            return class_exists('Fides_CX_Shell') ? Fides_CX_Shell::overview_canonical_url($plain, self::PAGE_PARAM) : $plain;
         }
         return $canonical_url;
     }
@@ -516,10 +559,11 @@ final class Fides_Issuer_Design {
             );
         }
         if (self::on_overview_page()) {
-            $url = self::overview_url();
-            if ($url === '') {
+            $plain = self::overview_url();
+            if ($plain === '') {
                 return null;
             }
+            $url = class_exists('Fides_CX_Shell') ? Fides_CX_Shell::overview_canonical_url($plain, self::PAGE_PARAM) : $plain;
             return array(
                 'url'         => $url,
                 'name'        => self::OVERVIEW_TITLE,
@@ -616,7 +660,11 @@ final class Fides_Issuer_Design {
             return;
         }
         if (self::on_overview_page()) {
-            self::print_share_tags(self::OVERVIEW_TITLE, self::OVERVIEW_DESCRIPTION, self::overview_url(), 'website');
+            $plain = self::overview_url();
+            $url   = ($plain !== '' && class_exists('Fides_CX_Shell'))
+                ? Fides_CX_Shell::overview_canonical_url($plain, self::PAGE_PARAM)
+                : $plain;
+            self::print_share_tags(self::OVERVIEW_TITLE, self::OVERVIEW_DESCRIPTION, $url, 'website');
         }
     }
 
@@ -629,7 +677,7 @@ final class Fides_Issuer_Design {
             $robots['noindex'] = true;
         }
         if (self::on_overview_page() && class_exists('Fides_CX_Shell')) {
-            $robots = Fides_CX_Shell::robots_for_overview($robots);
+            $robots = Fides_CX_Shell::robots_for_overview($robots, true);
         }
         return $robots;
     }
@@ -1684,6 +1732,33 @@ final class Fides_Issuer_Design {
     public static function is_detail_route(): bool {
         $path = (string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '', PHP_URL_PATH);
         return (bool) preg_match('#(^|/)issuer/[^/]+/?$#', $path);
+    }
+
+    /** Send a decoded issuer path to the encoded preferred URL so canonical, Open Graph and hreflang match. */
+    public static function redirect_to_preferred_detail_url(): void {
+        if (is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST) || is_feed()) {
+            return;
+        }
+        if (! self::on_detail_route()) {
+            return;
+        }
+        $item = self::routed_record();
+        if ($item === null) {
+            return;
+        }
+        $preferred = self::detail_url((string) $item['id']);
+        $request   = isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '';
+        $req_path  = (string) wp_parse_url($request, PHP_URL_PATH);
+        $pref_path = (string) wp_parse_url($preferred, PHP_URL_PATH);
+        if ($req_path === '' || $pref_path === '' || $req_path === $pref_path) {
+            return;
+        }
+        if (rawurldecode($req_path) !== rawurldecode($pref_path)) {
+            return;
+        }
+        $query = (string) wp_parse_url($request, PHP_URL_QUERY);
+        wp_safe_redirect($preferred . ($query !== '' ? '?' . $query : ''), 301);
+        exit;
     }
 
     public static function redirect_to_detail_route(): void {

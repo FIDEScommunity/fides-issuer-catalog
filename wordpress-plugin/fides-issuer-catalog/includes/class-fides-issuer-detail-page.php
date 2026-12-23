@@ -75,12 +75,12 @@ final class Fides_Issuer_Detail_Page {
         $kicker      = array_filter(array($country, $environment));
 
         $sections = array(
-            'overview'         => 'Overview',
-            'credentials'      => 'Credentials issued',
-            'use-cases'        => 'Use cases',
-            'supported-wallets'=> 'Supported wallets',
-            'relying-parties'  => 'Relying parties',
-            'specifications'   => 'Specifications',
+            'overview'         => Fides_Issuer_Design::translated('Overview'),
+            'credentials'      => Fides_Issuer_Design::translated('Credentials issued'),
+            'use-cases'        => Fides_Issuer_Design::translated('Use cases'),
+            'supported-wallets'=> Fides_Issuer_Design::translated('Supported wallets'),
+            'relying-parties'  => Fides_Issuer_Design::translated('Relying parties'),
+            'specifications'   => Fides_Issuer_Design::translated('Specifications'),
         );
 
         ob_start();
@@ -145,7 +145,7 @@ final class Fides_Issuer_Detail_Page {
 
     <div class="fides-cx-detail__body">
       <section class="fides-cx-section" id="overview" aria-labelledby="overview-title">
-        <h2 class="fides-cx-h2" id="overview-title">Overview</h2>
+        <h2 class="fides-cx-h2" id="overview-title"><?php echo esc_html(Fides_Issuer_Design::translated('Overview')); ?></h2>
         <div class="fides-cx-about fides-issuer-overview">
           <div class="fides-cx-about__text">
             <?php if ($description) : ?>
@@ -164,7 +164,7 @@ final class Fides_Issuer_Detail_Page {
       <?php echo self::credentials_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
       <aside class="fides-cx-learn fides-cx-learn--inline fides-issuer-learn" aria-labelledby="fides-cx-learn-title">
-        <h3 class="fides-cx-learn__title" id="fides-cx-learn-title">Learn more</h3>
+        <h3 class="fides-cx-learn__title" id="fides-cx-learn-title"><?php echo esc_html(Fides_Issuer_Design::translated('Learn more')); ?></h3>
         <ul class="fides-cx-learn__list">
           <?php foreach (Fides_Issuer_Design::learn_links() as $link) : ?>
             <li><a class="fides-cx-learn__link" href="<?php echo esc_url($link[1]); ?>"><?php echo esc_html($link[0]); ?></a></li>
@@ -179,7 +179,7 @@ final class Fides_Issuer_Detail_Page {
 
       <?php $updated = Fides_Issuer_Design::updated_date($item); ?>
       <?php if ($updated !== '') : ?>
-        <p class="fides-cx-updated"><span>Last updated</span> <time datetime="<?php echo esc_attr(gmdate('Y-m-d', Fides_Issuer_Design::updated_ts($item))); ?>" data-no-translation><?php echo esc_html($updated); ?></time></p>
+        <p class="fides-cx-updated"><span><?php echo esc_html(Fides_Issuer_Design::translated('Last updated')); ?></span> <time datetime="<?php echo esc_attr(gmdate('Y-m-d', Fides_Issuer_Design::updated_ts($item))); ?>" data-no-translation><?php echo esc_html($updated); ?></time></p>
       <?php endif; ?>
     </div>
     <?php echo class_exists('Fides_DS_Glossary') ? Fides_DS_Glossary::templates() : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?>
@@ -282,7 +282,7 @@ final class Fides_Issuer_Detail_Page {
         }
         return self::relation_section(
             'credentials',
-            'Credentials issued',
+            Fides_Issuer_Design::translated('Credentials issued'),
             $rows,
             'No credential types are linked yet.',
             false,
@@ -306,7 +306,7 @@ final class Fides_Issuer_Detail_Page {
                 'likes' => 'usecase',
             );
         }
-        return self::relation_section('use-cases', 'Use cases', self::with_likes($rows), 'No use cases linked yet.', true);
+        return self::relation_section('use-cases', Fides_Issuer_Design::translated('Use cases'), self::with_likes($rows), 'No use cases linked yet.', true);
     }
 
     private static function wallets_html(array $item): string {
@@ -324,7 +324,7 @@ final class Fides_Issuer_Detail_Page {
         $rows = self::with_likes($rows);
         return self::relation_section(
             'supported-wallets',
-            'Supported wallets',
+            Fides_Issuer_Design::translated('Supported wallets'),
             $rows,
             'No supported wallets listed yet.',
             true,
@@ -349,7 +349,7 @@ final class Fides_Issuer_Detail_Page {
         $rows = self::with_likes($rows);
         return self::relation_section(
             'relying-parties',
-            'Relying parties',
+            Fides_Issuer_Design::translated('Relying parties'),
             $rows,
             'No relying parties share a catalog-linked credential type with this issuer.',
             true,
@@ -463,9 +463,9 @@ final class Fides_Issuer_Detail_Page {
         $html .= '</ul>';
         if ($count > self::REL_PREVIEW) {
             $html .= '<button type="button" class="fides-cx-wallets-more" data-cx-wallets-more hidden aria-expanded="false">'
-                . '<span data-cx-wallets-more-label>View all&nbsp;<span data-no-translation>' . esc_html((string) $count) . '</span>&nbsp;'
-                . esc_html(strtolower($title)) . '&nbsp;<span aria-hidden="true">→</span></span>'
-                . '<span data-cx-wallets-less-label hidden>View less</span></button>';
+                . '<span data-cx-wallets-more-label>' . esc_html(Fides_Issuer_Design::translated('View all')) . '&nbsp;<span data-no-translation>' . esc_html((string) $count) . '</span>&nbsp;'
+                . esc_html(function_exists('mb_strtolower') ? mb_strtolower($title) : strtolower($title)) . '&nbsp;<span aria-hidden="true">→</span></span>'
+                . '<span data-cx-wallets-less-label hidden>' . esc_html(Fides_Issuer_Design::translated('View less')) . '</span></button>';
         }
         return $html . '</section>';
     }
@@ -579,7 +579,7 @@ final class Fides_Issuer_Detail_Page {
 
     private static function specifications_html(array $item): string {
         $html  = '<section class="fides-cx-section" id="specifications" aria-labelledby="specifications-title">';
-        $html .= '<h2 class="fides-cx-h2" id="specifications-title">Specifications</h2>';
+        $html .= '<h2 class="fides-cx-h2" id="specifications-title">' . esc_html(Fides_Issuer_Design::translated('Specifications')) . '</h2>';
         $html .= '<div class="fides-cx-specs fides-issuer-specs">';
         $html .= self::endpoint_html($item);
         $html .= self::technical_html($item);
