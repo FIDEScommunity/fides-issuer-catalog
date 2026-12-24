@@ -2,13 +2,18 @@
 Contributors: fideslabs
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.10.0
+Stable tag: 1.10.1
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
 OID4VCI issuer catalog with search, filters, and optional SSR/SEO via fides-community-tools-tiles.
 
 == Changelog ==
+
+= 1.10.1 =
+* White 1440px content frame and horizontal breadcrumbs on the FIDES child theme.
+* Related records and Learn links are only linked when the destination exists on this site.
+* "Suggest an update" falls back to the page that holds the update form.
 
 = 1.10.0 =
 * Design pilot (fides-cx): server-rendered overview and detail for design="pilot", with /issuer/{id}/ record URLs and existing ?issuer= links redirected to that route.

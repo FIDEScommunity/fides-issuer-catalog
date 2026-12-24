@@ -163,6 +163,7 @@ final class Fides_Issuer_Detail_Page {
 
       <?php echo self::credentials_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
+      <?php if (Fides_Issuer_Design::learn_links()) : ?>
       <aside class="fides-cx-learn fides-cx-learn--inline fides-issuer-learn" aria-labelledby="fides-cx-learn-title">
         <h3 class="fides-cx-learn__title" id="fides-cx-learn-title"><?php echo esc_html(Fides_Issuer_Design::translated('Learn more')); ?></h3>
         <ul class="fides-cx-learn__list">
@@ -171,6 +172,7 @@ final class Fides_Issuer_Detail_Page {
           <?php endforeach; ?>
         </ul>
       </aside>
+      <?php endif; ?>
 
       <?php echo self::use_cases_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       <?php echo self::wallets_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>

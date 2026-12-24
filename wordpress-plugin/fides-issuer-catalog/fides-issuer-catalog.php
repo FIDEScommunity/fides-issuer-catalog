@@ -2,14 +2,14 @@
 /**
  * Plugin Name: FIDES Issuer Catalog
  * Description: Searchable catalog of OID4VCI credential issuers. When the master fides_catalog_ssr_enabled flag (provided by FIDES Community Tools Tiles ≥ 1.6.3) is enabled, the plugin also emits a server-rendered listing fallback, per-deeplink SEO meta tags and an Organization JSON-LD payload so issuer detail URLs become indexable by search engines.
- * Version: 1.10.0
+ * Version: 1.10.1
  * Author: FIDES Labs BV
  * License: Apache-2.0
  */
 
 if (!defined('ABSPATH')) exit;
 
-define('FIDES_ISSUER_CATALOG_VERSION', '1.10.0');
+define('FIDES_ISSUER_CATALOG_VERSION', '1.10.1');
 define('FIDES_ISSUER_CATALOG_DEFAULT_UPDATE_FORM_PATH', '/issuers-update/');
 
 require_once plugin_dir_path(__FILE__) . 'includes/class-fides-issuer-catalog-ssr.php';
@@ -23,6 +23,48 @@ Fides_Issuer_Catalog_Submission_Adapter::bootstrap();
 Fides_Issuer_Catalog_Submission_Forms::bootstrap();
 Fides_Issuer_Design::bootstrap();
 Fides_Issuer_Detail_Page::bootstrap();
+
+/**
+ * Issuer overview, record and forms use the same 1440px frame and white content area as the wallet views.
+ * The theme paints the body blue for its header and limits page content to its content width.
+ */
+function fides_issuer_catalog_is_issuer_view(string $content): bool {
+    return (has_shortcode($content, 'fides_issuer_catalog') && strpos($content, 'design="pilot"') !== false)
+        || has_shortcode($content, 'fides_issuer_detail')
+        || has_shortcode($content, 'fides_issuer_submit_form')
+        || has_shortcode($content, 'fides_issuer_update_form');
+}
+
+add_filter('body_class', static function (array $classes): array {
+    $post = is_singular() ? get_post() : null;
+    if ($post instanceof WP_Post && fides_issuer_catalog_is_issuer_view((string) $post->post_content)) {
+        $classes[] = 'fides-issuer-view';
+    }
+    return $classes;
+});
+
+add_action('wp_head', static function (): void {
+    $post = is_singular() ? get_post() : null;
+    if (! $post instanceof WP_Post || ! fides_issuer_catalog_is_issuer_view((string) $post->post_content)) {
+        return;
+    }
+    echo '<style id="fides-issuer-view">'
+        . 'body.fides-issuer-view main#main{display:flow-root;background:var(--theme-palette-color-5,#fff)}'
+        . 'body.fides-issuer-view main#main .entry-content>.wp-block-stackable-spacer:first-child{margin-top:0;margin-bottom:0;'
+        . 'background:var(--theme-palette-color-1,#0a6ef3);box-shadow:0 0 0 100vmax var(--theme-palette-color-1,#0a6ef3);clip-path:inset(0 -100vmax)}'
+        . 'body.fides-issuer-view .entry-content>:is(.fides-ds.fides-cx,.fides-issuer-submission-root)'
+        . '{max-width:none!important;width:auto!important;margin-inline:0!important}'
+        // The sign-in card stays a narrow card, with the 20px page gutter on phones.
+        . 'body.fides-issuer-view .entry-content>.fides-use-case-card.fides-cxf-signin'
+        . '{width:calc(100% - 40px)!important;max-width:40rem!important;margin-inline:auto!important}'
+        // Listing information that stays below the overview.
+        . 'body.fides-issuer-view .entry-content>.fides-issuer-listing-note{box-sizing:border-box;max-width:84rem!important;'
+        . 'width:calc(100% - 40px)!important;margin:0 auto!important;padding:24px 0 48px;border-top:1px solid #D9E2EC;color:#51647C;font-size:.875rem;line-height:1.5rem}'
+        . '@media (min-width:768px){body.fides-issuer-view .entry-content>.fides-issuer-listing-note{width:calc(100% - 64px)!important}}'
+        . '@media (min-width:1440px){body.fides-issuer-view .entry-content>.fides-issuer-listing-note{width:calc(100% - 96px)!important}}'
+        . 'body.fides-issuer-view .fides-issuer-listing-note a{color:#0A56C2!important;text-decoration:underline}'
+        . "</style>\n";
+}, 100);
 
 /**
  * Detect if the site is running on a .local or localhost URL (local dev).
@@ -220,7 +262,27 @@ function fides_issuer_catalog_update_form_url($override = '') {
         return esc_url_raw($override);
     }
     $option = trim((string) get_option('fides_issuer_catalog_update_form_url', ''));
-    return $option !== '' ? esc_url_raw($option) : home_url(FIDES_ISSUER_CATALOG_DEFAULT_UPDATE_FORM_PATH);
+    if ($option !== '') {
+        return esc_url_raw($option);
+    }
+    static $page_url = null;
+    if ($page_url === null) {
+        $page_url = '';
+        $posts    = get_posts(array(
+            'post_type'        => 'page',
+            'post_status'      => 'publish',
+            'posts_per_page'   => 20,
+            's'                => 'fides_issuer_update_form',
+            'suppress_filters' => true,
+        ));
+        foreach ($posts as $post) {
+            if ($post instanceof WP_Post && has_shortcode((string) $post->post_content, 'fides_issuer_update_form')) {
+                $page_url = (string) get_permalink($post);
+                break;
+            }
+        }
+    }
+    return $page_url !== '' ? $page_url : home_url(FIDES_ISSUER_CATALOG_DEFAULT_UPDATE_FORM_PATH);
 }
 
 /**

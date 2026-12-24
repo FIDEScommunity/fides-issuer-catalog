@@ -169,6 +169,9 @@ final class Fides_Issuer_Design {
         add_filter('document_title_parts', array(__CLASS__, 'filter_title_parts'), 20);
         add_filter('pre_get_document_title', array(__CLASS__, 'filter_document_title'), 30);
         add_filter('wp_robots', array(__CLASS__, 'filter_robots'), 20);
+        add_filter('wpseo_robots_array', array(__CLASS__, 'filter_yoast_robots'), 20);
+        add_filter('wp_sitemaps_posts_query_args', array(__CLASS__, 'filter_sitemap_query'), 20, 2);
+        add_filter('wpseo_exclude_from_sitemap_by_post_ids', array(__CLASS__, 'filter_yoast_sitemap_exclusions'), 20);
         add_filter('fides_catalog_seo_description_for', array(__CLASS__, 'filter_seo_description'), 20, 3);
         add_action('wp_head', array(__CLASS__, 'render_share_meta'), 99);
         add_action('wp_head', array(__CLASS__, 'render_og_locale'), 100);
@@ -319,6 +322,50 @@ final class Fides_Issuer_Design {
 
     private static function on_detail_route(): bool {
         return self::is_detail_route() && is_page() && (int) get_queried_object_id() === self::detail_page_id();
+    }
+
+    /** An unknown record, or the record page opened without a record. */
+    private static function is_empty_record_view(): bool {
+        $page     = self::detail_page_id();
+        $template = $page > 0 && is_page() && (int) get_queried_object_id() === $page;
+        return ($template || self::on_detail_route()) && self::routed_record() === null;
+    }
+
+    /**
+     * Yoast prints its own robots tag. An empty record view must not be indexed.
+     *
+     * @param mixed $robots
+     * @return mixed
+     */
+    public static function filter_yoast_robots($robots) {
+        if (is_array($robots) && self::is_empty_record_view()) {
+            $robots['index'] = 'noindex';
+        }
+        return $robots;
+    }
+
+    /**
+     * The record page only renders through /issuer/{id}/, so it stays out of the page sitemap.
+     *
+     * @param array<string, mixed> $args
+     * @return array<string, mixed>
+     */
+    public static function filter_sitemap_query($args, $post_type) {
+        $page = $post_type === 'page' ? self::detail_page_id() : 0;
+        if ($page > 0) {
+            $args['post__not_in'] = array_merge((array) ($args['post__not_in'] ?? array()), array($page));
+        }
+        return $args;
+    }
+
+    /**
+     * @param mixed $ids
+     * @return list<int>
+     */
+    public static function filter_yoast_sitemap_exclusions($ids): array {
+        $ids  = is_array($ids) ? $ids : array();
+        $page = self::detail_page_id();
+        return $page > 0 ? array_merge($ids, array($page)) : $ids;
     }
 
     private static function on_overview_page(): bool {
@@ -673,7 +720,7 @@ final class Fides_Issuer_Design {
         if (! is_array($robots)) {
             return $robots;
         }
-        if (self::on_detail_route() && self::routed_record() === null) {
+        if (self::is_empty_record_view()) {
             $robots['noindex'] = true;
         }
         if (self::on_overview_page() && class_exists('Fides_CX_Shell')) {
@@ -1428,8 +1475,8 @@ final class Fides_Issuer_Design {
         if (class_exists('Fides_Credential_Design') && method_exists('Fides_Credential_Design', 'detail_url')) {
             return Fides_Credential_Design::detail_url($id);
         }
-        $base = (string) get_option('fides_issuer_catalog_credential_catalog_url', 'https://fides.community/community-tools/credential-catalog/');
-        return add_query_arg('credential', rawurlencode($id), trailingslashit($base));
+        $base = self::local_catalog_url('fides_issuer_catalog_credential_catalog_url', '/ecosystem-explorer/credential-catalog/');
+        return $base === '' ? '' : add_query_arg('credential', rawurlencode($id), $base);
     }
 
     public static function rp_url(string $id): string {
@@ -1447,8 +1494,8 @@ final class Fides_Issuer_Design {
             }
             return Fides_RP_Design::detail_url($id);
         }
-        $base = (string) get_option('fides_issuer_catalog_rp_catalog_url', 'https://fides.community/ecosystem-explorer/relying-party-catalog/');
-        return add_query_arg('rp', rawurlencode($id), trailingslashit($base));
+        $base = self::local_catalog_url('fides_issuer_catalog_rp_catalog_url', '/ecosystem-explorer/relying-party-catalog/');
+        return $base === '' ? '' : add_query_arg('rp', rawurlencode($id), $base);
     }
 
     public static function wallet_url(string $id): string {
@@ -1469,21 +1516,35 @@ final class Fides_Issuer_Design {
         if (class_exists('Fides_Use_Case_Design') && method_exists('Fides_Use_Case_Design', 'detail_url')) {
             return Fides_Use_Case_Design::detail_url($id);
         }
-        $base = (string) get_option('fides_issuer_catalog_use_case_catalog_url', 'https://fides.community/ecosystem-explorer/use-cases/');
-        return add_query_arg('usecase', rawurlencode($id), trailingslashit($base));
+        $base = self::local_catalog_url('fides_issuer_catalog_use_case_catalog_url', '/ecosystem-explorer/use-cases/');
+        return $base === '' ? '' : add_query_arg('usecase', rawurlencode($id), $base);
     }
 
     public static function learn_links(): array {
         $out = array();
         foreach (self::LEARN_LINKS as $link) {
-            $url   = class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url($link[1]) : home_url($link[1]);
-            $out[] = array(self::learn_page_title($url, $link[0]), $url);
+            $url = class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url($link[1]) : home_url($link[1]);
+            $id  = self::local_page_id($url);
+            if ($id > 0) {
+                $out[] = array(self::learn_page_title($id, $link[0]), $url);
+            }
+        }
+        if (! $out) {
+            // Sites without the Learn topics keep the topic page the old listing linked to.
+            $url = home_url('/topics/issuers/');
+            $id  = self::local_page_id($url);
+            if ($id > 0) {
+                $out[] = array(self::learn_page_title($id, 'Issuers'), $url);
+            }
         }
         return $out;
     }
 
-    /** Use the destination page title when that Learn page exists on this site. */
-    private static function learn_page_title(string $url, string $fallback): string {
+    /** Post ID of a URL on this site, or 0 when there is no published destination. */
+    private static function local_page_id(string $url): int {
+        if ((string) wp_parse_url($url, PHP_URL_HOST) !== (string) wp_parse_url(home_url('/'), PHP_URL_HOST)) {
+            return 0;
+        }
         $id = url_to_postid($url);
         if ($id <= 0) {
             $path = (string) wp_parse_url($url, PHP_URL_PATH);
@@ -1494,9 +1555,21 @@ final class Fides_Issuer_Design {
             $page = get_page_by_path(trim($path, '/'));
             $id   = $page instanceof WP_Post ? (int) $page->ID : 0;
         }
-        if ($id <= 0) {
-            return $fallback;
+        return $id > 0 && get_post_status($id) === 'publish' ? $id : 0;
+    }
+
+    /** Listing of another catalog on this site: the saved URL if it exists here, else the standard page, else ''. */
+    private static function local_catalog_url(string $option, string $path): string {
+        foreach (array(trim((string) get_option($option, '')), home_url($path)) as $url) {
+            if ($url !== '' && self::local_page_id($url) > 0) {
+                return trailingslashit($url);
+            }
         }
+        return '';
+    }
+
+    /** Use the destination page title when available. */
+    private static function learn_page_title(int $id, string $fallback): string {
         $title = trim(html_entity_decode(wp_strip_all_tags(get_the_title($id)), ENT_QUOTES, 'UTF-8'));
         return $title !== '' ? $title : $fallback;
     }
