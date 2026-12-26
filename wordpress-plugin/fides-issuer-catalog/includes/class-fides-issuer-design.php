@@ -1530,11 +1530,11 @@ final class Fides_Issuer_Design {
             }
         }
         if (! $out) {
-            // Sites without the Learn topics keep the topic page the old listing linked to.
-            $url = home_url('/topics/issuers/');
+            // Sites without the Learn topic list still use the current Learn article when it is published.
+            $url = class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url('/learn/topics/for-businesses/issuing-credentials-for-wallets/') : home_url('/learn/topics/for-businesses/issuing-credentials-for-wallets/');
             $id  = self::local_page_id($url);
             if ($id > 0) {
-                $out[] = array(self::learn_page_title($id, 'Issuers'), $url);
+                $out[] = array(self::learn_page_title($id, 'Issuing credentials for wallets'), $url);
             }
         }
         return $out;
