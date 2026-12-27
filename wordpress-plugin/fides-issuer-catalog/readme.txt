@@ -2,13 +2,16 @@
 Contributors: fideslabs
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.10.3
+Stable tag: 1.10.4
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
 OID4VCI issuer catalog with search, filters, and optional SSR/SEO via fides-community-tools-tiles.
 
 == Changelog ==
+
+= 1.10.4 =
+* The overview hides its generated Add or update card when the page has [fides_catalog_contribute catalog="issuers"].
 
 = 1.10.3 =
 * Learn more opens the Learn page about the issuer role. The article about issuing credentials stays a separate link.
