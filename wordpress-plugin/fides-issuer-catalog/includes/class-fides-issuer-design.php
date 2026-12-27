@@ -61,6 +61,7 @@ final class Fides_Issuer_Design {
     );
 
     private const LEARN_LINKS = array(
+        array('The issuer', '/learn/topics/ecosystem-roles/the-issuer/'),
         array('Issuing credentials for wallets', '/learn/topics/for-businesses/issuing-credentials-for-wallets/'),
         array('How credentials connect issuers, wallets and services', '/learn/topics/the-big-picture/how-credentials-connect/'),
         array('How do wallets and services work together?', '/learn/topics/the-big-picture/formats-and-protocols/'),
@@ -1531,10 +1532,10 @@ final class Fides_Issuer_Design {
         }
         if (! $out) {
             // Sites without the Learn topic list still use the current Learn article when it is published.
-            $url = class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url('/learn/topics/for-businesses/issuing-credentials-for-wallets/') : home_url('/learn/topics/for-businesses/issuing-credentials-for-wallets/');
+            $url = class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url('/learn/topics/ecosystem-roles/the-issuer/') : home_url('/learn/topics/ecosystem-roles/the-issuer/');
             $id  = self::local_page_id($url);
             if ($id > 0) {
-                $out[] = array(self::learn_page_title($id, 'Issuing credentials for wallets'), $url);
+                $out[] = array(self::learn_page_title($id, 'The issuer'), $url);
             }
         }
         return $out;
