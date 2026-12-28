@@ -44,10 +44,10 @@ final class Fides_Issuer_Overview {
             ));
             $closing_actions = array();
             if ($add !== '') {
-                $closing_actions[] = array('url' => $add, 'label' => 'Add an issuer');
+                $closing_actions[] = array('url' => $add, 'label' => 'Add an issuer', 'form' => '1');
             }
             if ($upd !== '') {
-                $closing_actions[] = array('url' => $upd, 'label' => 'Update an issuer');
+                $closing_actions[] = array('url' => $upd, 'label' => 'Update an issuer', 'form' => '1');
             }
             if ($orgs !== '') {
                 $closing_actions[] = array('url' => $orgs, 'label' => 'Organizations catalog');
@@ -276,9 +276,10 @@ final class Fides_Issuer_Overview {
       <section class="fides-cx-contribute" aria-labelledby="fides-cx-contribute-title">
         <h2 class="fides-cx-contribute__title" id="fides-cx-contribute-title">Add or update a listing</h2>
         <p>Help keep the catalog up to date. Submit a listing or suggest an update.</p>
+        <?php if ($add !== '' || $upd !== '') : ?><p class="fides-cx-contribute__note fides-cx-narrow-only">To add or update a listing, please use a desktop or laptop.</p><?php endif; ?>
         <div class="fides-cx-contribute__actions">
-          <?php if ($add !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($add); ?>"><span>Add an issuer</span> <span aria-hidden="true">→</span></a><?php endif; ?>
-          <?php if ($upd !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($upd); ?>"><span>Update an issuer</span> <span aria-hidden="true">→</span></a><?php endif; ?>
+          <?php if ($add !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline fides-cx-wide-only" href="<?php echo esc_url($add); ?>"><span>Add an issuer</span> <span aria-hidden="true">→</span></a><?php endif; ?>
+          <?php if ($upd !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline fides-cx-wide-only" href="<?php echo esc_url($upd); ?>"><span>Update an issuer</span> <span aria-hidden="true">→</span></a><?php endif; ?>
           <?php if ($orgs !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($orgs); ?>"><span>Organizations catalog</span> <span aria-hidden="true">→</span></a><?php endif; ?>
         </div>
       </section>
