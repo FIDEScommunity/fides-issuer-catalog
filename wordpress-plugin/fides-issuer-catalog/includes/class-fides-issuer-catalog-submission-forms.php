@@ -56,34 +56,22 @@ if (! class_exists('Fides_Issuer_Catalog_Submission_Forms')) {
                 ) . '</p></div>';
             }
             if (! is_user_logged_in()) {
-                wp_enqueue_style('fides-issuer-form');
-                if (wp_style_is('fides-design-system', 'registered')) {
-                    wp_enqueue_style('fides-design-system');
-                }
-                $overview = class_exists('Fides_Issuer_Design')
-                    ? Fides_Issuer_Design::listing_url()
-                    : home_url('/fides-design-pilot/issuers/');
-                $explorer = class_exists('Fides_DS_Site_Shell')
-                    ? Fides_DS_Site_Shell::url('/ecosystem-explorer/')
-                    : home_url('/ecosystem-explorer/');
-                $title    = $mode === 'update'
+                $title = $mode === 'update'
                     ? __('Update issuer', 'fides-issuer-catalog')
                     : __('Add an issuer', 'fides-issuer-catalog');
-                $crumbs   = class_exists('Fides_DS_Page_Header')
-                    ? Fides_DS_Page_Header::crumbs(array(
-                        array('label' => 'Ecosystem Explorer', 'url' => $explorer),
-                        array('label' => 'Issuers', 'url' => $overview),
-                        array('label' => $title, 'url' => ''),
-                    ), 'fides-cx-crumbs fides-cxf-crumbs')
-                    : '';
-                return $crumbs
-                    . '<div class="fides-use-case-card fides-cxf-signin">'
-                    . '<p class="fides-cxf-back"><a href="' . esc_url($overview) . '"><span aria-hidden="true">←</span> ' . esc_html__('Back to Issuers', 'fides-issuer-catalog') . '</a></p>'
-                    . '<h1 class="fides-cxf-intro__title">' . esc_html($title) . '</h1>'
-                    . '<p>' . esc_html__('You must be signed in to submit issuer catalog changes.', 'fides-issuer-catalog') . '</p>'
-                    . '<p><a class="fides-issuer-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html__('Sign in to continue', 'fides-issuer-catalog') . '</a></p>'
-                    . '<p><a class="fides-cxf-cancel" href="' . esc_url($overview) . '">' . esc_html__('Cancel', 'fides-issuer-catalog') . '</a></p>'
-                    . '</div>';
+                $account = $mode === 'update'
+                    ? __('You need a FIDES Community account to suggest an issuer update.', 'fides-issuer-catalog')
+                    : __('You need a FIDES Community account to submit an issuer.', 'fides-issuer-catalog');
+                if (class_exists('Fides_CX_Shell')) {
+                    return Fides_CX_Shell::signin_notice(array(
+                        'title'     => $title,
+                        'account'   => $account,
+                        'login_url' => self::form_login_url(),
+                        'narrow'    => __('Adding and updating an issuer works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.', 'fides-issuer-catalog'),
+                    ));
+                }
+                wp_enqueue_style('fides-issuer-form');
+                return '<div class="fides-use-case-card fides-cxf-signin"><h1>' . esc_html($title) . '</h1><p>' . esc_html($account) . '</p><p><a class="fides-issuer-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html__('Sign in to continue', 'fides-issuer-catalog') . '</a></p></div>';
             }
             $preselect = (string) ($extra['preselectIssuerId'] ?? '');
             if ($mode === 'update' && $preselect !== '' && class_exists('Fides_Catalog_Org_Tier')) {
