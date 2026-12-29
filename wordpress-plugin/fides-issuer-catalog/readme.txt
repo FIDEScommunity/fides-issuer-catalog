@@ -2,13 +2,38 @@
 Contributors: fideslabs
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.9.5
+Stable tag: 1.10.6
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
 OID4VCI issuer catalog with search, filters, and optional SSR/SEO via fides-community-tools-tiles.
 
 == Changelog ==
+
+= 1.10.6 =
+* Logged-out Add and Update forms show a compact sign-in card with a visible heading and button.
+
+= 1.10.5 =
+* Below 1024px the overview hides Add an issuer and Update an issuer and shows a short note to use a desktop or laptop. Organizations catalog stays available. Contribute buttons stay on one row when they fit and otherwise stack at the same width.
+
+= 1.10.4 =
+* The overview hides its generated Add or update card when the page has [fides_catalog_contribute catalog="issuers"].
+
+= 1.10.3 =
+* Learn more opens the Learn page about the issuer role. The article about issuing credentials stays a separate link.
+
+= 1.10.2 =
+* When the Learn topic list is missing, the catalog links the current Learn article instead of the old /topics/issuers/ page.
+
+= 1.10.1 =
+* White 1440px content frame and horizontal breadcrumbs on the FIDES child theme.
+* Related records and Learn links are only linked when the destination exists on this site.
+* "Suggest an update" falls back to the page that holds the update form.
+
+= 1.10.0 =
+* Design pilot (fides-cx): server-rendered overview and detail for design="pilot", with /issuer/{id}/ record URLs and existing ?issuer= links redirected to that route.
+* Design pilot detail: issuer-level technical details, relation cards, likes on linked catalog items, catalog-linked credentials first, and a muted mark when a credential has no catalog reference.
+* Design pilot forms: Add and Update follow the CX form layout of the other catalogs.
 
 = 1.9.5 =
 * Sync shared catalog UI (tiles 1.13.76): outbound links in the modal now carry utm_source=fides.community, utm_medium=referral and utm_campaign=<type>_catalog so receiving sites can see FIDES as the source. Links that already have a utm_source, links to fides.community and mailto links are left alone. Set window.fidesCatalogOutboundUtm = false to switch it off.

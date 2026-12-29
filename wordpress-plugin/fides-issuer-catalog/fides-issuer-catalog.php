@@ -2,22 +2,69 @@
 /**
  * Plugin Name: FIDES Issuer Catalog
  * Description: Searchable catalog of OID4VCI credential issuers. When the master fides_catalog_ssr_enabled flag (provided by FIDES Community Tools Tiles ≥ 1.6.3) is enabled, the plugin also emits a server-rendered listing fallback, per-deeplink SEO meta tags and an Organization JSON-LD payload so issuer detail URLs become indexable by search engines.
- * Version: 1.9.5
+ * Version: 1.10.6
  * Author: FIDES Labs BV
  * License: Apache-2.0
  */
 
 if (!defined('ABSPATH')) exit;
 
-define('FIDES_ISSUER_CATALOG_VERSION', '1.9.5');
+define('FIDES_ISSUER_CATALOG_VERSION', '1.10.6');
 define('FIDES_ISSUER_CATALOG_DEFAULT_UPDATE_FORM_PATH', '/issuers-update/');
 
 require_once plugin_dir_path(__FILE__) . 'includes/class-fides-issuer-catalog-ssr.php';
-Fides_Issuer_Catalog_SSR::bootstrap();
 require_once plugin_dir_path(__FILE__) . 'includes/class-fides-issuer-catalog-submission-adapter.php';
 require_once plugin_dir_path(__FILE__) . 'includes/class-fides-issuer-catalog-submission-forms.php';
+require_once plugin_dir_path(__FILE__) . 'includes/class-fides-issuer-design.php';
+require_once plugin_dir_path(__FILE__) . 'includes/class-fides-issuer-overview.php';
+require_once plugin_dir_path(__FILE__) . 'includes/class-fides-issuer-detail-page.php';
+Fides_Issuer_Catalog_SSR::bootstrap();
 Fides_Issuer_Catalog_Submission_Adapter::bootstrap();
 Fides_Issuer_Catalog_Submission_Forms::bootstrap();
+Fides_Issuer_Design::bootstrap();
+Fides_Issuer_Detail_Page::bootstrap();
+
+/**
+ * Issuer overview, record and forms use the same 1440px frame and white content area as the wallet views.
+ * The theme paints the body blue for its header and limits page content to its content width.
+ */
+function fides_issuer_catalog_is_issuer_view(string $content): bool {
+    return (has_shortcode($content, 'fides_issuer_catalog') && strpos($content, 'design="pilot"') !== false)
+        || has_shortcode($content, 'fides_issuer_detail')
+        || has_shortcode($content, 'fides_issuer_submit_form')
+        || has_shortcode($content, 'fides_issuer_update_form');
+}
+
+add_filter('body_class', static function (array $classes): array {
+    $post = is_singular() ? get_post() : null;
+    if ($post instanceof WP_Post && fides_issuer_catalog_is_issuer_view((string) $post->post_content)) {
+        $classes[] = 'fides-issuer-view';
+    }
+    return $classes;
+});
+
+add_action('wp_head', static function (): void {
+    $post = is_singular() ? get_post() : null;
+    if (! $post instanceof WP_Post || ! fides_issuer_catalog_is_issuer_view((string) $post->post_content)) {
+        return;
+    }
+    echo '<style id="fides-issuer-view">'
+        . 'body.fides-issuer-view main#main{display:flow-root;background:var(--theme-palette-color-5,#fff)}'
+        . 'body.fides-issuer-view main#main .entry-content>.wp-block-stackable-spacer:first-child{margin-top:0;margin-bottom:0;'
+        . 'background:var(--theme-palette-color-1,#0a6ef3);box-shadow:0 0 0 100vmax var(--theme-palette-color-1,#0a6ef3);clip-path:inset(0 -100vmax)}'
+        . 'body.fides-issuer-view .entry-content>:is(.fides-ds.fides-cx,.fides-issuer-submission-root)'
+        . '{max-width:none!important;width:auto!important;margin-inline:0!important}'
+        // The sign-in card stays a narrow card, with the 20px page gutter on phones.
+        . 'body.fides-issuer-view .entry-content>.fides-use-case-card.fides-cxf-signin'
+        . '{width:calc(100% - 40px)!important;max-width:40rem!important;margin-inline:auto!important}'
+        // Listing information that stays below the overview.
+        . 'body.fides-issuer-view .entry-content>.fides-issuer-listing-note{box-sizing:border-box;max-width:84rem!important;'
+        . 'width:calc(100% - 40px)!important;margin:0 auto!important;padding:24px 0 48px;border-top:1px solid #D9E2EC;color:#51647C;font-size:.875rem;line-height:1.5rem}'
+        . '@media (min-width:768px){body.fides-issuer-view .entry-content>.fides-issuer-listing-note{width:calc(100% - 64px)!important}}'
+        . '@media (min-width:1440px){body.fides-issuer-view .entry-content>.fides-issuer-listing-note{width:calc(100% - 96px)!important}}'
+        . 'body.fides-issuer-view .fides-issuer-listing-note a{color:#0A56C2!important;text-decoration:underline}'
+        . "</style>\n";
+}, 100);
 
 /**
  * Detect if the site is running on a .local or localhost URL (local dev).
@@ -215,7 +262,27 @@ function fides_issuer_catalog_update_form_url($override = '') {
         return esc_url_raw($override);
     }
     $option = trim((string) get_option('fides_issuer_catalog_update_form_url', ''));
-    return $option !== '' ? esc_url_raw($option) : home_url(FIDES_ISSUER_CATALOG_DEFAULT_UPDATE_FORM_PATH);
+    if ($option !== '') {
+        return esc_url_raw($option);
+    }
+    static $page_url = null;
+    if ($page_url === null) {
+        $page_url = '';
+        $posts    = get_posts(array(
+            'post_type'        => 'page',
+            'post_status'      => 'publish',
+            'posts_per_page'   => 20,
+            's'                => 'fides_issuer_update_form',
+            'suppress_filters' => true,
+        ));
+        foreach ($posts as $post) {
+            if ($post instanceof WP_Post && has_shortcode((string) $post->post_content, 'fides_issuer_update_form')) {
+                $page_url = (string) get_permalink($post);
+                break;
+            }
+        }
+    }
+    return $page_url !== '' ? $page_url : home_url(FIDES_ISSUER_CATALOG_DEFAULT_UPDATE_FORM_PATH);
 }
 
 /**
@@ -230,6 +297,11 @@ function fides_issuer_catalog_should_enqueue_assets() {
     if (is_singular()) {
         $post = get_post();
         if ($post instanceof WP_Post && has_shortcode($post->post_content, 'fides_issuer_catalog')) {
+            if (strpos((string) $post->post_content, 'design="pilot"') !== false
+                && class_exists('Fides_Issuer_Design')
+                && Fides_Issuer_Design::available()) {
+                return false;
+            }
             return true;
         }
     }
@@ -244,12 +316,58 @@ function fides_issuer_catalog_should_enqueue_assets() {
  * @return string[]
  */
 function fides_issuer_catalog_query_vars($vars) {
-    foreach (['theme', 'issuer', 'issuers', 'sector', 'country', 'catalog_page'] as $q) {
+    foreach (['theme', 'issuer', 'issuers', 'sector', 'country', 'catalog_page', 'fides_issuer_share'] as $q) {
         $vars[] = $q;
     }
     return $vars;
 }
 add_filter('query_vars', 'fides_issuer_catalog_query_vars');
+
+/**
+ * /issuer/{id}/ is served by the detail template page. Issuer ids contain colons and are URL-encoded.
+ */
+function fides_issuer_catalog_rewrites(): void {
+    if (! class_exists('Fides_Issuer_Design') || Fides_Issuer_Design::detail_page_id() < 1) {
+        return;
+    }
+    add_rewrite_rule('^issuer/([^/]+)/?$', 'index.php?fides_issuer_share=1&issuer=$matches[1]', 'top');
+}
+add_action('init', 'fides_issuer_catalog_rewrites', 6);
+
+add_filter('fides_catalog_detail_url_for', static function ($url, $type, $item) {
+    if ($type === 'issuer' && is_array($item) && ! empty($item['id']) && class_exists('Fides_Issuer_Design')) {
+        return Fides_Issuer_Design::detail_url((string) $item['id']);
+    }
+    return $url;
+}, 10, 3);
+
+function fides_issuer_catalog_map_share_request(array $query_vars): array {
+    if (empty($query_vars['fides_issuer_share']) || empty($query_vars['issuer'])) {
+        return $query_vars;
+    }
+    unset($query_vars['fides_issuer_share'], $query_vars['pagename'], $query_vars['name']);
+    $detail_page = class_exists('Fides_Issuer_Design') ? Fides_Issuer_Design::detail_page_id() : 0;
+    if ($detail_page > 0) {
+        $query_vars['page_id'] = $detail_page;
+    } else {
+        $query_vars['error'] = '404';
+    }
+    return $query_vars;
+}
+add_filter('request', 'fides_issuer_catalog_map_share_request');
+
+function fides_issuer_catalog_maybe_flush_share_rewrites(): void {
+    if (get_option('fides_issuer_catalog_share_rewrite') === '1') {
+        return;
+    }
+    if (! class_exists('Fides_Issuer_Design') || Fides_Issuer_Design::detail_page_id() < 1) {
+        return;
+    }
+    fides_issuer_catalog_rewrites();
+    flush_rewrite_rules(false);
+    update_option('fides_issuer_catalog_share_rewrite', '1', true);
+}
+add_action('init', 'fides_issuer_catalog_maybe_flush_share_rewrites', 20);
 
 /**
  * Avoid redirect_canonical dropping FIDES issuer catalog deep-link parameters (empty search in JS).
@@ -258,6 +376,9 @@ add_filter('query_vars', 'fides_issuer_catalog_query_vars');
  * @return string|false
  */
 function fides_issuer_catalog_preserve_redirect_canonical($redirect_url) {
+    if (class_exists('Fides_Issuer_Design') && Fides_Issuer_Design::is_detail_route()) {
+        return false;
+    }
     $keys = ['theme', 'issuer', 'issuers', 'sector', 'country', 'catalog_page'];
     foreach ($keys as $key) {
         if (isset($_GET[$key]) && (string) $_GET[$key] !== '') {
@@ -268,7 +389,7 @@ function fides_issuer_catalog_preserve_redirect_canonical($redirect_url) {
 }
 add_filter('redirect_canonical', 'fides_issuer_catalog_preserve_redirect_canonical', 10, 1);
 
-function fides_issuer_catalog_shortcode($atts) {
+function fides_issuer_catalog_shortcode($atts, $content = '') {
     $atts = shortcode_atts([
         'show_filters'     => 'true',
         'show_search'      => 'true',
@@ -276,7 +397,28 @@ function fides_issuer_catalog_shortcode($atts) {
         'theme'            => 'fides',
         'taxonomy_theme' => '',
         'update_form_url' => '',
+        'design' => '',
+        'title' => '',
+        'intro' => '',
+        'add_url' => '',
+        'update_url' => '',
     ], $atts);
+
+    if ($atts['design'] === 'pilot'
+        && class_exists('Fides_Issuer_Design')
+        && Fides_Issuer_Design::available()) {
+        Fides_Issuer_Design::enqueue();
+        if (has_action('fides_assistant_enqueue_headless') !== false) {
+            do_action('fides_assistant_enqueue_headless');
+        }
+        return Fides_Issuer_Overview::render(array(
+            'title'      => (string) $atts['title'],
+            'intro'      => (string) $atts['intro'],
+            'add_url'    => (string) $atts['add_url'],
+            'update_url' => (string) ($atts['update_url'] !== '' ? $atts['update_url'] : $atts['update_form_url']),
+            'content'    => (string) $content,
+        ));
+    }
 
     $show_filters = $atts['show_filters'] === 'true' ? 'true' : 'false';
     $show_search  = $atts['show_search']  === 'true' ? 'true' : 'false';

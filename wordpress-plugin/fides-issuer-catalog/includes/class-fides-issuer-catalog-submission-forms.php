@@ -56,13 +56,22 @@ if (! class_exists('Fides_Issuer_Catalog_Submission_Forms')) {
                 ) . '</p></div>';
             }
             if (! is_user_logged_in()) {
+                $title = $mode === 'update'
+                    ? __('Update issuer', 'fides-issuer-catalog')
+                    : __('Add an issuer', 'fides-issuer-catalog');
+                $account = $mode === 'update'
+                    ? __('You need a FIDES Community account to suggest an issuer update.', 'fides-issuer-catalog')
+                    : __('You need a FIDES Community account to submit an issuer.', 'fides-issuer-catalog');
+                if (class_exists('Fides_CX_Shell')) {
+                    return Fides_CX_Shell::signin_notice(array(
+                        'title'     => $title,
+                        'account'   => $account,
+                        'login_url' => self::form_login_url(),
+                        'narrow'    => __('Adding and updating an issuer works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.', 'fides-issuer-catalog'),
+                    ));
+                }
                 wp_enqueue_style('fides-issuer-form');
-                return sprintf(
-                    '<div class="fides-use-case-card"><p>%s</p><p><a class="fides-issuer-form-login-link" href="%s">%s</a></p></div>',
-                    esc_html__('You must be signed in to submit issuer catalog changes.', 'fides-issuer-catalog'),
-                    esc_url(self::form_login_url()),
-                    esc_html__('Sign in to continue', 'fides-issuer-catalog')
-                );
+                return '<div class="fides-use-case-card fides-cxf-signin"><h1>' . esc_html($title) . '</h1><p>' . esc_html($account) . '</p><p><a class="fides-issuer-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html__('Sign in to continue', 'fides-issuer-catalog') . '</a></p></div>';
             }
             $preselect = (string) ($extra['preselectIssuerId'] ?? '');
             if ($mode === 'update' && $preselect !== '' && class_exists('Fides_Catalog_Org_Tier')) {
@@ -85,7 +94,16 @@ if (! class_exists('Fides_Issuer_Catalog_Submission_Forms')) {
 
             wp_enqueue_style('fides-issuer-form');
             wp_enqueue_script('fides-issuer-form');
-            $user = wp_get_current_user();
+            if (wp_style_is('fides-design-system', 'registered')) {
+                wp_enqueue_style('fides-design-system');
+            }
+            $user     = wp_get_current_user();
+            $overview = class_exists('Fides_Issuer_Design')
+                ? Fides_Issuer_Design::listing_url()
+                : home_url('/fides-design-pilot/issuers/');
+            $explorer = class_exists('Fides_DS_Site_Shell')
+                ? Fides_DS_Site_Shell::url('/ecosystem-explorer/')
+                : home_url('/ecosystem-explorer/');
             $config = array_merge(
                 array(
                     'mode'              => $mode === 'update' ? 'update' : 'create',
@@ -95,6 +113,16 @@ if (! class_exists('Fides_Issuer_Catalog_Submission_Forms')) {
                     'preselectIssuerId' => '',
                     'environments'      => Fides_Issuer_Catalog_Submission_Adapter::ENVIRONMENTS,
                     'protocols'         => Fides_Issuer_Catalog_Submission_Adapter::PROTOCOLS,
+                    'explorerUrl'       => esc_url_raw($explorer),
+                    'overviewUrl'       => esc_url_raw($overview),
+                    'backHref'          => esc_url_raw($overview),
+                    'recordUrlBase'     => esc_url_raw(home_url(class_exists('Fides_Issuer_Design') ? Fides_Issuer_Design::DETAIL_PATH : '/issuer/')),
+                    'pageTitle'         => $mode === 'update'
+                        ? __('Update issuer', 'fides-issuer-catalog')
+                        : __('Add an issuer', 'fides-issuer-catalog'),
+                    'pageLead'          => $mode === 'update'
+                        ? __('Propose changes to an existing catalog listing. Every change is reviewed before publication.', 'fides-issuer-catalog')
+                        : __('Submit a new issuer for review before it appears in the catalog.', 'fides-issuer-catalog'),
                 ),
                 $extra
             );
@@ -104,7 +132,7 @@ if (! class_exists('Fides_Issuer_Catalog_Submission_Forms')) {
                 'before'
             );
             $id = $mode === 'update' ? 'fides-issuer-update-form-root' : 'fides-issuer-submit-form-root';
-            return '<div id="' . esc_attr($id) . '" class="fides-issuer-submission-root"></div>';
+            return '<div id="' . esc_attr($id) . '" class="fides-issuer-submission-root fides-cxf fides-cxf--' . esc_attr($mode === 'update' ? 'update' : 'create') . '"></div>';
         }
 
         public static function form_login_url(): string {
@@ -119,7 +147,15 @@ if (! class_exists('Fides_Issuer_Catalog_Submission_Forms')) {
         }
 
         private static function normalize_issuer_id($raw): string {
-            $id = sanitize_text_field(trim((string) $raw));
+            $id = trim((string) $raw);
+            for ($i = 0; $i < 2; $i++) {
+                $decoded = rawurldecode($id);
+                if ($decoded === $id) {
+                    break;
+                }
+                $id = $decoded;
+            }
+            $id = sanitize_text_field($id);
             return $id !== '' && preg_match(Fides_Issuer_Catalog_Submission_Adapter::ID_PATTERN, $id) ? $id : '';
         }
     }
