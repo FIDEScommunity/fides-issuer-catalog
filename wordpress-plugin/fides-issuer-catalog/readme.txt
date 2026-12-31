@@ -2,13 +2,16 @@
 Contributors: fideslabs
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.10.6
+Stable tag: 1.10.7
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
 OID4VCI issuer catalog with search, filters, and optional SSR/SEO via fides-community-tools-tiles.
 
 == Changelog ==
+
+= 1.10.7 =
+* A page number past the end of the overview now has the last page as its canonical and og:url. Needs FIDES Community Tools Tiles 1.13.90.
 
 = 1.10.6 =
 * Logged-out Add and Update forms show a compact sign-in card with a visible heading and button.
